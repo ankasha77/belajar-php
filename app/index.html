@@ -1,0 +1,1627 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar PHP</title>
+<meta name="description" content="Belajar PHP dari variabel sampai Laravel: 12 bab, 144 soal latihan, simulator logika jalan, dan latihan menulis kode.">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-alt:#efedf5; --text:#23242b; --dim:#5d5f6e;
+  --border:#ddd9e8; --accent:#4f5b93; --accent-strong:#3d4775; --amber:#f5a623;
+  --green:#2e9e5b; --red:#d64545; --code-bg:#262838; --code-text:#f2f1fa; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#17171f; --surface:#22222e; --surface-alt:#2b2b3a; --text:#f0eff6; --dim:#a7a5ba;
+    --border:#3a3a4e; --accent:#93a0d8; --accent-strong:#b3bde8; --code-bg:#101018; --code-text:#f2f1fa;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden}
+code,pre,.font-code{font-family:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:default;opacity:.4}
+input,textarea{font:inherit;color:inherit}
+main{max-width:42rem;margin:0 auto;width:100%;padding:16px 16px 40px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card2{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:16px}
+.btn{display:inline-block;border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:10px 14px;font-weight:600;font-size:14px;text-align:center;text-decoration:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.btn-block{width:100%}
+.btn-amber{background:var(--amber);border-color:var(--amber);color:#3a2a00;font-weight:800}
+.btn-danger{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.muted{color:var(--dim)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+.bold{font-weight:700}
+.xbold{font-weight:800}
+h1{font-size:24px;line-height:1.25;margin:0}
+h2{font-size:20px;line-height:1.3;margin:0}
+h3{font-size:18px;margin:0}
+p{margin:0}
+pre{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;margin:0}
+.codeblock{background:var(--code-bg);color:var(--code-text);border-radius:var(--radius);padding:14px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.label{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--dim)}
+.row{display:flex;gap:8px}
+.row-wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:0}
+.mt1{margin-top:4px}.mt2{margin-top:8px}.mt3{margin-top:12px}.mt4{margin-top:16px}.mt5{margin-top:20px}.mt6{margin-top:28px}
+.space-y>*+*{margin-top:12px}
+.space-y4>*+*{margin-top:16px}
+header.hero{background:var(--accent);color:#fff;border-radius:var(--radius);padding:16px}
+.progressbar{height:12px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.25);margin-top:12px}
+.progressbar>div{height:100%;border-radius:999px;background:var(--amber)}
+.banner{background:#fdf3d7;border:1px solid #e8c96a;color:#4a3a00;border-radius:var(--radius);padding:12px 14px;font-size:14px;line-height:1.55}
+@media (prefers-color-scheme: dark){.banner{background:#2a2210;border-color:#6b5518;color:#f0dfa8}}
+.alert{background:rgba(214,69,69,.1);border-radius:8px;padding:12px;font-size:14px;font-weight:600;color:var(--red)}
+.okmsg{background:rgba(46,158,91,.1);border-radius:8px;padding:12px;font-size:14px;font-weight:600}
+.pill{display:inline-block;border-radius:999px;background:var(--surface-alt);padding:4px 10px;font-size:12px;font-weight:700;color:var(--accent-strong)}
+.pill-accent{background:var(--accent);color:#fff}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--border);background:var(--surface);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.5}
+.opt-correct{border-color:var(--green);background:rgba(46,158,91,.1);font-weight:700}
+.opt-wrong{border-color:var(--red);background:rgba(214,69,69,.1)}
+.explain{border-radius:8px;padding:12px;font-size:14px;line-height:1.55;margin-top:12px}
+.explain-ok{background:rgba(46,158,91,.1)}
+.explain-no{background:rgba(245,166,35,.15)}
+textarea.editor{width:100%;background:var(--code-bg);color:var(--code-text);border-radius:8px;padding:12px;font-size:13px;line-height:1.7;border:0;resize:vertical}
+input.field{width:100%;border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:10px 12px;font-size:16px}
+input.pin{letter-spacing:.4em}
+input.recovery{letter-spacing:.25em}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface-alt);border-radius:8px;padding:6px 10px;font-size:13px}
+.chip b{color:var(--accent-strong)}
+.avatar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.avatar-amber{background:var(--amber);color:#3a2a00}
+.stars{color:var(--amber);letter-spacing:2px;font-size:15px;white-space:nowrap}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+</style>
+</head>
+<body>
+<main id="app"><p class="muted">Memuat…</p></main>
+<script>
+var PHP_RT = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // ../../tmp/belajar-build/client/src/php.ts
+  var php_exports = {};
+  __export(php_exports, {
+    phpToString: () => phpToString,
+    runPhp: () => runPhp
+  });
+  var OPS = [
+    "===",
+    "!==",
+    "==",
+    "!=",
+    "<=",
+    ">=",
+    "&&",
+    "||",
+    "=>",
+    "+=",
+    "-=",
+    ".=",
+    "++",
+    "--",
+    "=",
+    "<",
+    ">",
+    "+",
+    "-",
+    "*",
+    "/",
+    "%",
+    ".",
+    "!",
+    "?",
+    ":",
+    "[",
+    "]",
+    "(",
+    ")",
+    "{",
+    "}",
+    ";",
+    ","
+  ];
+  function tokenize(src) {
+    const tokens = [];
+    let i = 0;
+    let line = 1;
+    const push = (kind, value, interp = false) => tokens.push({ kind, value, line, interp });
+    while (i < src.length) {
+      const c = src[i] ?? "";
+      if (c === "\n") {
+        line++;
+        i++;
+        continue;
+      }
+      if (/\s/.test(c)) {
+        i++;
+        continue;
+      }
+      if (src.startsWith("<?php", i)) {
+        i += 5;
+        continue;
+      }
+      if (src.startsWith("?>", i)) {
+        i += 2;
+        continue;
+      }
+      if (src.startsWith("//", i) || c === "#") {
+        while (i < src.length && src[i] !== "\n") i++;
+        continue;
+      }
+      if (src.startsWith("/*", i)) {
+        const end = src.indexOf("*/", i + 2);
+        const chunk = src.slice(i, end === -1 ? src.length : end + 2);
+        line += chunk.split("\n").length - 1;
+        i = end === -1 ? src.length : end + 2;
+        continue;
+      }
+      if (c === "'" || c === '"') {
+        const quote = c;
+        let j = i + 1;
+        let out = "";
+        while (j < src.length && src[j] !== quote) {
+          if (src[j] === "\\" && j + 1 < src.length) {
+            const n = src[j + 1] ?? "";
+            if (quote === '"') {
+              out += n === "n" ? "\n" : n === "t" ? "	" : n;
+            } else {
+              out += n === "'" || n === "\\" ? n : "\\" + n;
+            }
+            j += 2;
+          } else {
+            if (src[j] === "\n") line++;
+            out += src[j];
+            j++;
+          }
+        }
+        if (j >= src.length) throw new Error(`Petik ${quote} belum ditutup (baris ${line}).`);
+        push("str", out, quote === '"');
+        i = j + 1;
+        continue;
+      }
+      if (c === "$") {
+        const m = /^\$[A-Za-z_][A-Za-z0-9_]*/.exec(src.slice(i));
+        if (!m) throw new Error(`Nama variabel tidak sah di baris ${line}.`);
+        push("var", m[0].slice(1));
+        i += m[0].length;
+        continue;
+      }
+      if (/[0-9]/.test(c)) {
+        const m = /^[0-9]+(\.[0-9]+)?/.exec(src.slice(i));
+        push("num", m?.[0] ?? "0");
+        i += (m?.[0] ?? "0").length;
+        continue;
+      }
+      if (/[A-Za-z_]/.test(c)) {
+        const m = /^[A-Za-z_][A-Za-z0-9_]*/.exec(src.slice(i));
+        push("ident", m?.[0] ?? "");
+        i += (m?.[0] ?? "").length;
+        continue;
+      }
+      const op = OPS.find((o) => src.startsWith(o, i));
+      if (op) {
+        push("op", op);
+        i += op.length;
+        continue;
+      }
+      throw new Error(`Karakter "${c}" tidak dikenali di baris ${line}.`);
+    }
+    tokens.push({ kind: "eof", value: "", line });
+    return tokens;
+  }
+  var Parser = class {
+    constructor(tokens) {
+      this.tokens = tokens;
+    }
+    tokens;
+    pos = 0;
+    peek() {
+      return this.tokens[this.pos] ?? { kind: "eof", value: "", line: 0 };
+    }
+    next() {
+      const t = this.peek();
+      this.pos++;
+      return t;
+    }
+    isOp(v) {
+      const t = this.peek();
+      return t.kind === "op" && t.value === v;
+    }
+    eatOp(v) {
+      if (this.isOp(v)) {
+        this.pos++;
+        return true;
+      }
+      return false;
+    }
+    expectOp(v) {
+      if (!this.eatOp(v)) throw new Error(`Diharapkan "${v}" di baris ${this.peek().line}, ketemu "${this.peek().value || "akhir kode"}".`);
+    }
+    isIdent(v) {
+      const t = this.peek();
+      return t.kind === "ident" && t.value.toLowerCase() === v;
+    }
+    parseProgram() {
+      const body = [];
+      while (this.peek().kind !== "eof") body.push(this.parseStmt());
+      return body;
+    }
+    parseBlock() {
+      this.expectOp("{");
+      const body = [];
+      while (!this.isOp("}")) {
+        if (this.peek().kind === "eof") throw new Error("Kurung kurawal } belum ditutup.");
+        body.push(this.parseStmt());
+      }
+      this.expectOp("}");
+      return body;
+    }
+    parseBody() {
+      if (this.isOp("{")) return this.parseBlock();
+      return [this.parseStmt()];
+    }
+    parseStmt() {
+      const t = this.peek();
+      if (t.kind === "ident") {
+        const kw = t.value.toLowerCase();
+        if (kw === "echo") {
+          this.next();
+          const exprs = [this.parseExpr()];
+          while (this.eatOp(",")) exprs.push(this.parseExpr());
+          this.expectOp(";");
+          return { t: "echo", exprs };
+        }
+        if (kw === "if") {
+          this.next();
+          const branches = [];
+          this.expectOp("(");
+          const cond = this.parseExpr();
+          this.expectOp(")");
+          branches.push({ cond, body: this.parseBody() });
+          while (this.isIdent("elseif")) {
+            this.next();
+            this.expectOp("(");
+            const c = this.parseExpr();
+            this.expectOp(")");
+            branches.push({ cond: c, body: this.parseBody() });
+          }
+          if (this.isIdent("else")) {
+            this.next();
+            branches.push({ cond: null, body: this.parseBody() });
+          }
+          return { t: "if", branches };
+        }
+        if (kw === "for") {
+          this.next();
+          this.expectOp("(");
+          const init = this.isOp(";") ? null : this.parseExpr();
+          this.expectOp(";");
+          const cond = this.isOp(";") ? null : this.parseExpr();
+          this.expectOp(";");
+          const step = this.isOp(")") ? null : this.parseExpr();
+          this.expectOp(")");
+          return { t: "for", init, cond, step, body: this.parseBody() };
+        }
+        if (kw === "while") {
+          this.next();
+          this.expectOp("(");
+          const cond = this.parseExpr();
+          this.expectOp(")");
+          return { t: "while", cond, body: this.parseBody() };
+        }
+        if (kw === "foreach") {
+          this.next();
+          this.expectOp("(");
+          const arr = this.parseExpr();
+          if (!this.isIdent("as")) throw new Error(`foreach butuh kata "as" (baris ${this.peek().line}).`);
+          this.next();
+          const first = this.next();
+          if (first.kind !== "var") throw new Error("foreach: setelah as harus variabel, contoh $a.");
+          let keyVar = null;
+          let valVar = first.value;
+          if (this.eatOp("=>")) {
+            const second = this.next();
+            if (second.kind !== "var") throw new Error("foreach: setelah => harus variabel.");
+            keyVar = first.value;
+            valVar = second.value;
+          }
+          this.expectOp(")");
+          return { t: "foreach", arr, keyVar, valVar, body: this.parseBody() };
+        }
+        if (kw === "function") {
+          this.next();
+          const nameTok = this.next();
+          if (nameTok.kind !== "ident") throw new Error("function butuh nama.");
+          this.expectOp("(");
+          const params = [];
+          if (!this.isOp(")")) {
+            for (; ; ) {
+              const p = this.next();
+              if (p.kind !== "var") throw new Error("Parameter function harus variabel, contoh $a.");
+              params.push(p.value);
+              if (!this.eatOp(",")) break;
+            }
+          }
+          this.expectOp(")");
+          return { t: "function", name: nameTok.value, params, body: this.parseBlock() };
+        }
+        if (kw === "return") {
+          this.next();
+          if (this.eatOp(";")) return { t: "return", e: null };
+          const e2 = this.parseExpr();
+          this.expectOp(";");
+          return { t: "return", e: e2 };
+        }
+      }
+      if (this.isOp("{")) return { t: "block", body: this.parseBlock() };
+      if (this.eatOp(";")) return { t: "block", body: [] };
+      const e = this.parseExpr();
+      this.expectOp(";");
+      return { t: "expr", e };
+    }
+    parseExpr() {
+      return this.parseAssign();
+    }
+    parseAssign() {
+      const left = this.parseTernary();
+      const t = this.peek();
+      if (t.kind === "op" && ["=", "+=", "-=", ".="].includes(t.value)) {
+        if (left.t !== "var" && left.t !== "index")
+          throw new Error(`Sebelah kiri "${t.value}" harus variabel (baris ${t.line}).`);
+        this.next();
+        const value = this.parseAssign();
+        return { t: "assign", op: t.value, target: left, value };
+      }
+      return left;
+    }
+    parseTernary() {
+      const cond = this.parseOr();
+      if (this.eatOp("?")) {
+        const a = this.parseExpr();
+        this.expectOp(":");
+        const b = this.parseTernary();
+        return { t: "ternary", cond, a, b };
+      }
+      return cond;
+    }
+    binary(next, ops) {
+      let left = next();
+      for (; ; ) {
+        const t = this.peek();
+        if (t.kind === "op" && ops.includes(t.value)) {
+          this.next();
+          const right = next();
+          left = { t: "bin", op: t.value, l: left, r: right };
+        } else return left;
+      }
+    }
+    parseOr() {
+      return this.binary(() => this.parseAnd(), ["||"]);
+    }
+    parseAnd() {
+      return this.binary(() => this.parseEquality(), ["&&"]);
+    }
+    parseEquality() {
+      return this.binary(() => this.parseCompare(), ["==", "!=", "===", "!=="]);
+    }
+    parseCompare() {
+      return this.binary(() => this.parseConcat(), ["<", ">", "<=", ">="]);
+    }
+    parseConcat() {
+      return this.binary(() => this.parseAdd(), ["."]);
+    }
+    parseAdd() {
+      return this.binary(() => this.parseMul(), ["+", "-"]);
+    }
+    parseMul() {
+      return this.binary(() => this.parseUnary(), ["*", "/", "%"]);
+    }
+    parseUnary() {
+      const t = this.peek();
+      if (t.kind === "op" && (t.value === "!" || t.value === "-")) {
+        this.next();
+        return { t: "unary", op: t.value, e: this.parseUnary() };
+      }
+      if (t.kind === "op" && (t.value === "++" || t.value === "--")) {
+        this.next();
+        const v = this.next();
+        if (v.kind !== "var") throw new Error(`${t.value} harus diikuti variabel.`);
+        return { t: "pre", op: t.value, name: v.value };
+      }
+      return this.parsePostfix();
+    }
+    parsePostfix() {
+      let e = this.parsePrimary();
+      for (; ; ) {
+        if (this.eatOp("[")) {
+          if (this.eatOp("]")) {
+            e = { t: "index", base: e, key: null };
+          } else {
+            const key = this.parseExpr();
+            this.expectOp("]");
+            e = { t: "index", base: e, key };
+          }
+          continue;
+        }
+        const t = this.peek();
+        if (t.kind === "op" && (t.value === "++" || t.value === "--") && e.t === "var") {
+          this.next();
+          e = { t: "post", op: t.value, name: e.name };
+          continue;
+        }
+        return e;
+      }
+    }
+    parsePrimary() {
+      const t = this.next();
+      if (t.kind === "num") return { t: "num", v: Number(t.value) };
+      if (t.kind === "str") return { t: "str", v: t.value, interp: t.interp ?? false };
+      if (t.kind === "var") return { t: "var", name: t.value };
+      if (t.kind === "ident") {
+        const low = t.value.toLowerCase();
+        if (low === "true") return { t: "bool", v: true };
+        if (low === "false") return { t: "bool", v: false };
+        if (low === "null") return { t: "null" };
+        if (this.eatOp("(")) {
+          const args = [];
+          if (!this.isOp(")")) {
+            args.push(this.parseExpr());
+            while (this.eatOp(",")) args.push(this.parseExpr());
+          }
+          this.expectOp(")");
+          return { t: "call", name: t.value, args };
+        }
+        throw new Error(`"${t.value}" tidak dikenali di baris ${t.line}. Teks harus pakai petik.`);
+      }
+      if (t.kind === "op" && t.value === "(") {
+        const e = this.parseExpr();
+        this.expectOp(")");
+        return e;
+      }
+      if (t.kind === "op" && t.value === "[") {
+        const items = [];
+        if (!this.isOp("]")) {
+          for (; ; ) {
+            const first = this.parseExpr();
+            if (this.eatOp("=>")) {
+              items.push({ key: first, value: this.parseExpr() });
+            } else {
+              items.push({ key: null, value: first });
+            }
+            if (!this.eatOp(",")) break;
+            if (this.isOp("]")) break;
+          }
+        }
+        this.expectOp("]");
+        return { t: "array", items };
+      }
+      throw new Error(`Kode tidak terduga "${t.value || "akhir kode"}" di baris ${t.line}.`);
+    }
+  };
+  var ReturnSignal = class {
+    constructor(value) {
+      this.value = value;
+    }
+    value;
+  };
+  function truthy(v) {
+    if (v === null || v === false) return false;
+    if (typeof v === "number") return v !== 0;
+    if (typeof v === "string") return v !== "" && v !== "0";
+    if (v instanceof Map) return v.size > 0;
+    return true;
+  }
+  function toNumber(v) {
+    if (typeof v === "number") return v;
+    if (typeof v === "boolean") return v ? 1 : 0;
+    if (v === null) return 0;
+    if (typeof v === "string") {
+      const m = /^\s*-?[0-9]+(\.[0-9]+)?/.exec(v);
+      return m ? Number(m[0]) : 0;
+    }
+    return 0;
+  }
+  function phpToString(v) {
+    if (v === null || v === false) return "";
+    if (v === true) return "1";
+    if (typeof v === "number") {
+      return Number.isInteger(v) ? String(v) : String(Math.round(v * 1e10) / 1e10);
+    }
+    if (typeof v === "string") return v;
+    return "Array";
+  }
+  function looseEq(a, b) {
+    if (typeof a === "boolean" || typeof b === "boolean") return truthy(a) === truthy(b);
+    if (a === null || b === null) return (a ?? "") === (b ?? "") || a === b;
+    if (a instanceof Map || b instanceof Map) return a === b;
+    if (typeof a === "number" || typeof b === "number") return toNumber(a) === toNumber(b);
+    return a === b;
+  }
+  function tick(env) {
+    env.steps++;
+    if (env.steps > 2e4) throw new Error("Loop terlalu lama \u2014 mungkin tidak pernah berhenti. Periksa syarat dan perubahan variabelnya.");
+  }
+  function evalExpr(e, env) {
+    switch (e.t) {
+      case "num":
+        return e.v;
+      case "bool":
+        return e.v;
+      case "null":
+        return null;
+      case "str": {
+        if (!e.interp) return e.v;
+        return e.v.replace(/\$([A-Za-z_][A-Za-z0-9_]*)/g, (_, name) => phpToString(env.vars.get(name) ?? null));
+      }
+      case "var":
+        return env.vars.get(e.name) ?? null;
+      case "array": {
+        const map = /* @__PURE__ */ new Map();
+        let nextIdx = 0;
+        for (const item of e.items) {
+          const value = evalExpr(item.value, env);
+          if (item.key) {
+            const k = evalExpr(item.key, env);
+            const key = typeof k === "number" ? k : phpToString(k);
+            map.set(key, value);
+            if (typeof key === "number" && key >= nextIdx) nextIdx = key + 1;
+          } else {
+            map.set(nextIdx++, value);
+          }
+        }
+        return map;
+      }
+      case "index": {
+        const base = evalExpr(e.base, env);
+        if (base instanceof Map) {
+          if (e.key === null) throw new Error("[] kosong hanya untuk menambah isi, bukan membaca.");
+          const k = evalExpr(e.key, env);
+          const key = typeof k === "number" ? k : phpToString(k);
+          return base.get(key) ?? null;
+        }
+        if (typeof base === "string" && e.key) {
+          const idx = toNumber(evalExpr(e.key, env));
+          return base[idx] ?? "";
+        }
+        return null;
+      }
+      case "assign": {
+        let value = evalExpr(e.value, env);
+        if (e.op !== "=") {
+          const current = evalExpr(e.target, env);
+          if (e.op === "+=") value = toNumber(current) + toNumber(value);
+          else if (e.op === "-=") value = toNumber(current) - toNumber(value);
+          else value = phpToString(current) + phpToString(value);
+        }
+        assignTo(e.target, value, env);
+        return value;
+      }
+      case "pre": {
+        const v = toNumber(env.vars.get(e.name) ?? null) + (e.op === "++" ? 1 : -1);
+        env.vars.set(e.name, v);
+        return v;
+      }
+      case "post": {
+        const old = toNumber(env.vars.get(e.name) ?? null);
+        env.vars.set(e.name, old + (e.op === "++" ? 1 : -1));
+        return old;
+      }
+      case "unary":
+        return e.op === "!" ? !truthy(evalExpr(e.e, env)) : -toNumber(evalExpr(e.e, env));
+      case "ternary":
+        return truthy(evalExpr(e.cond, env)) ? evalExpr(e.a, env) : evalExpr(e.b, env);
+      case "bin": {
+        if (e.op === "&&") return truthy(evalExpr(e.l, env)) && truthy(evalExpr(e.r, env));
+        if (e.op === "||") return truthy(evalExpr(e.l, env)) || truthy(evalExpr(e.r, env));
+        const l = evalExpr(e.l, env);
+        const r = evalExpr(e.r, env);
+        switch (e.op) {
+          case ".":
+            return phpToString(l) + phpToString(r);
+          case "+":
+            return toNumber(l) + toNumber(r);
+          case "-":
+            return toNumber(l) - toNumber(r);
+          case "*":
+            return toNumber(l) * toNumber(r);
+          case "/":
+            if (toNumber(r) === 0) throw new Error("Pembagian dengan nol tidak bisa.");
+            return toNumber(l) / toNumber(r);
+          case "%":
+            if (toNumber(r) === 0) throw new Error("Pembagian dengan nol tidak bisa.");
+            return Math.trunc(toNumber(l)) % Math.trunc(toNumber(r));
+          case "==":
+            return looseEq(l, r);
+          case "!=":
+            return !looseEq(l, r);
+          case "===":
+            return typeof l === typeof r && l === r;
+          case "!==":
+            return !(typeof l === typeof r && l === r);
+          case "<":
+            return typeof l === "string" && typeof r === "string" ? l < r : toNumber(l) < toNumber(r);
+          case ">":
+            return typeof l === "string" && typeof r === "string" ? l > r : toNumber(l) > toNumber(r);
+          case "<=":
+            return typeof l === "string" && typeof r === "string" ? l <= r : toNumber(l) <= toNumber(r);
+          case ">=":
+            return typeof l === "string" && typeof r === "string" ? l >= r : toNumber(l) >= toNumber(r);
+        }
+        throw new Error(`Operator ${e.op} belum didukung.`);
+      }
+      case "call": {
+        const args = e.args.map((a) => evalExpr(a, env));
+        return callFunction(e.name, args, env);
+      }
+    }
+  }
+  function assignTo(target, value, env) {
+    if (target.t === "var") {
+      env.vars.set(target.name, value);
+      return;
+    }
+    if (target.t === "index" && target.base.t === "var") {
+      let arr = env.vars.get(target.base.name);
+      if (!(arr instanceof Map)) {
+        arr = /* @__PURE__ */ new Map();
+        env.vars.set(target.base.name, arr);
+      }
+      if (target.key === null) {
+        let max = -1;
+        for (const k of arr.keys()) if (typeof k === "number" && k > max) max = k;
+        arr.set(max + 1, value);
+      } else {
+        const k = evalExpr(target.key, env);
+        arr.set(typeof k === "number" ? k : phpToString(k), value);
+      }
+      return;
+    }
+    throw new Error("Tujuan pengisian tidak sah.");
+  }
+  function callFunction(name, args, env) {
+    const low = name.toLowerCase();
+    const a0 = args[0] ?? null;
+    switch (low) {
+      case "count":
+        return a0 instanceof Map ? a0.size : 0;
+      case "strlen":
+        return phpToString(a0).length;
+      case "strtoupper":
+        return phpToString(a0).toUpperCase();
+      case "strtolower":
+        return phpToString(a0).toLowerCase();
+      case "ucfirst": {
+        const s = phpToString(a0);
+        return s.charAt(0).toUpperCase() + s.slice(1);
+      }
+      case "lcfirst": {
+        const s = phpToString(a0);
+        return s.charAt(0).toLowerCase() + s.slice(1);
+      }
+      case "implode": {
+        const arr = args[1];
+        if (arr instanceof Map) return [...arr.values()].map(phpToString).join(phpToString(a0));
+        return "";
+      }
+      case "in_array": {
+        const arr = args[1];
+        if (arr instanceof Map) return [...arr.values()].some((v) => looseEq(v, a0));
+        return false;
+      }
+      case "array_sum": {
+        if (a0 instanceof Map) return [...a0.values()].reduce((s, v) => s + toNumber(v), 0);
+        return 0;
+      }
+      case "abs":
+        return Math.abs(toNumber(a0));
+      case "round":
+        return Math.round(toNumber(a0));
+      case "max":
+        return Math.max(...args.map(toNumber));
+      case "min":
+        return Math.min(...args.map(toNumber));
+      case "empty":
+        return !truthy(a0);
+      case "isset":
+        return a0 !== null;
+    }
+    const fn = env.functions.get(low);
+    if (!fn) throw new Error(`Function ${name}() tidak dikenal.`);
+    const local = { vars: /* @__PURE__ */ new Map(), functions: env.functions, output: env.output, steps: env.steps };
+    fn.params.forEach((p, i) => local.vars.set(p, args[i] ?? null));
+    try {
+      execBlock(fn.body, local);
+    } catch (err) {
+      env.steps = local.steps;
+      if (err instanceof ReturnSignal) return err.value;
+      throw err;
+    }
+    env.steps = local.steps;
+    return null;
+  }
+  function execBlock(body, env) {
+    for (const stmt of body) execStmt(stmt, env);
+  }
+  function execStmt(stmt, env) {
+    tick(env);
+    switch (stmt.t) {
+      case "echo":
+        for (const e of stmt.exprs) {
+          if (env.output.join("").length < 2e3) env.output.push(phpToString(evalExpr(e, env)));
+        }
+        return;
+      case "expr":
+        evalExpr(stmt.e, env);
+        return;
+      case "block":
+        execBlock(stmt.body, env);
+        return;
+      case "if":
+        for (const branch of stmt.branches) {
+          if (branch.cond === null || truthy(evalExpr(branch.cond, env))) {
+            execBlock(branch.body, env);
+            return;
+          }
+        }
+        return;
+      case "for":
+        if (stmt.init) evalExpr(stmt.init, env);
+        while (stmt.cond === null || truthy(evalExpr(stmt.cond, env))) {
+          tick(env);
+          execBlock(stmt.body, env);
+          if (stmt.step) evalExpr(stmt.step, env);
+        }
+        return;
+      case "while":
+        while (truthy(evalExpr(stmt.cond, env))) {
+          tick(env);
+          execBlock(stmt.body, env);
+        }
+        return;
+      case "foreach": {
+        const arr = evalExpr(stmt.arr, env);
+        if (!(arr instanceof Map)) throw new Error("foreach hanya untuk array.");
+        for (const [k, v] of arr.entries()) {
+          tick(env);
+          if (stmt.keyVar) env.vars.set(stmt.keyVar, k);
+          env.vars.set(stmt.valVar, v);
+          execBlock(stmt.body, env);
+        }
+        return;
+      }
+      case "function":
+        env.functions.set(stmt.name.toLowerCase(), { params: stmt.params, body: stmt.body });
+        return;
+      case "return":
+        throw new ReturnSignal(stmt.e ? evalExpr(stmt.e, env) : null);
+    }
+  }
+  function runPhp(source) {
+    const env = { vars: /* @__PURE__ */ new Map(), functions: /* @__PURE__ */ new Map(), output: [], steps: 0 };
+    try {
+      const program = new Parser(tokenize(source)).parseProgram();
+      execBlock(program, env);
+      return { output: env.output.join(""), error: null };
+    } catch (err) {
+      if (err instanceof ReturnSignal) return { output: env.output.join(""), error: null };
+      return {
+        output: env.output.join(""),
+        error: err instanceof Error ? err.message : "Kode belum bisa dijalankan."
+      };
+    }
+  }
+  return __toCommonJS(php_exports);
+})();
+
+</script>
+<script>
+"use strict";
+/* Konfigurasi Supabase — diisi saat deploy (placeholder, bukan kunci sungguhan).
+   Jangan pernah menaruh kunci rahasia server di file ini. */
+const SUPABASE_URL = "__SUPABASE_URL__";
+const SUPABASE_ANON_KEY = "__SUPABASE_ANON_KEY__";
+const SUPABASE_CONFIGURED = Boolean(SUPABASE_URL) && !SUPABASE_URL.startsWith("__") && Boolean(SUPABASE_ANON_KEY) && !SUPABASE_ANON_KEY.startsWith("__");
+
+const DATA = {"CHAPTERS":[{"id":1,"title":"Variabel & Tipe Data","subtitle":"Kotak bernama untuk menyimpan data","intro":["Variabel itu seperti kotak yang dikasih nama. Di PHP, semua variabel diawali tanda $. Isinya bisa diganti kapan saja, dan kalau nama yang sama diisi lagi, isi lamanya hilang ketimpa.","Isi kotak ada jenisnya: teks (string) wajib pakai petik, angka (integer) tanpa petik supaya bisa dihitung, dan benar/salah (boolean) ditulis true atau false."],"example":"$nama = \"Dimas\";\n$hobi = \"renang\";\n$umur = 22;\n$sudahBayar = true;","exampleNote":"Teks pakai petik, angka tidak. Titik koma (;) itu seperti titik di akhir kalimat: satu perintah selesai.","simTitle":"Kotak $umur berubah langkah demi langkah","sim":[{"code":"$umur = 22;","vars":{"$umur":"22"},"output":"","note":"Kotak $umur dibuat, diisi angka 22."},{"code":"$umurTahunDepan = $umur + 1;","vars":{"$umur":"22","$umurTahunDepan":"23"},"output":"","note":"Sebelah kanan dihitung dulu: 22 + 1 = 23. Hasilnya disimpan ke kotak BARU, jadi $umur tetap 22."},{"code":"$umur = $umur + 1;","vars":{"$umur":"23","$umurTahunDepan":"23"},"output":"","note":"Kali ini nama kotaknya sama, jadi isi lama 22 ketimpa jadi 23. Nama sama = timpa, nama baru = simpan terpisah."},{"code":"echo $umur;","vars":{"$umur":"23","$umurTahunDepan":"23"},"output":"23","note":"echo menampilkan isi kotak ke layar."}],"questions":[{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$umur = 22;\n$umur = $umur + 1;\necho $umur;","options":["22","23","221","Error"],"answer":1,"explain":"Baris kedua dihitung dulu: $umur yang lama (22) ditambah 1 jadi 23, lalu disimpan lagi ke kotak yang sama. Jadi yang tampil 23."},{"type":"tebak","prompt":"Isi terakhir $nama adalah…","code":"$nama = \"Dimas\";\n$nama = \"Hartono\";\necho $nama;","options":["Dimas","Hartono","DimasHartono","Kosong"],"answer":1,"explain":"Nama variabel yang sama diisi dua kali, isi lamanya ketimpa. Yang tersisa adalah isi terakhir: Hartono."},{"type":"isi","prompt":"Lengkapi kode supaya $hobi berisi teks renang:","code":"$hobi = ___;","options":["\"renang\"","renang","22","$renang"],"answer":0,"explain":"Teks (string) wajib dibungkus petik. Tanpa petik, PHP mengira renang itu perintah lain dan programnya error."},{"type":"tebak","prompt":"Apa hasil perhitungan ini?","code":"$harga = \"2000\";\necho $harga + 500;","options":["2500","2000500","Error","2000"],"answer":0,"explain":"\"2000\" memang teks, tapi isinya angka. PHP cukup pintar: saat dihitung, teks angka diubah jadi angka beneran, jadi 2000 + 500 = 2500."},{"type":"perbaiki","prompt":"Kode ini error. Perbaikan yang benar adalah…","code":"$nama = Dimas;","options":["$nama = \"Dimas\";","nama = \"Dimas\";","$nama = Dimas","$nama == \"Dimas\";"],"answer":0,"explain":"Dimas itu teks, jadi wajib pakai petik. Tanda $ di depan nama variabel dan titik koma di akhir juga tidak boleh hilang."},{"type":"tebak","prompt":"$sudahBayar = true; — tipe data dari variabel ini adalah…","code":"$sudahBayar = true;","options":["string","integer","boolean","float"],"answer":2,"explain":"true dan false adalah boolean: tipe data yang isinya cuma dua kemungkinan, benar atau salah. Cocok untuk status seperti sudah bayar atau belum."},{"type":"isi","prompt":"Lengkapi kode supaya $harga berisi angka 15000:","code":"$harga = ___;","options":["15000","\"15000\"","15.000","\"15.000\""],"answer":0,"explain":"Angka ditulis tanpa petik dan tanpa titik ribuan. 15.000 di PHP malah dibaca sebagai desimal 15, bukan lima belas ribu."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$a = 5;\n$b = $a;\n$a = 10;\necho $b;","options":["10","5","0","Error"],"answer":1,"explain":"$b menyalin ISI $a saat itu, yaitu 5. Setelah disalin, mengubah $a jadi 10 tidak mengubah salinannya. $b tetap 5."},{"type":"perbaiki","prompt":"Nama variabel ini tidak sah. Perbaikan yang benar adalah…","code":"$1nama = \"Dimas\";","options":["$nama1 = \"Dimas\";","$1-nama = \"Dimas\";","$ nama = \"Dimas\";","1$nama = \"Dimas\";"],"answer":0,"explain":"Nama variabel tidak boleh diawali angka dan tidak boleh ada spasi atau tanda minus. Angka boleh, asal tidak di depan: $nama1 sah."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$x = 10;\n$x = \"sepuluh\";\necho $x;","options":["10","sepuluh","10sepuluh","Error"],"answer":1,"explain":"PHP tidak kaku soal tipe data. Kotak yang tadi berisi angka boleh diisi teks. Isi terakhir yang dipakai: sepuluh."},{"type":"isi","prompt":"Pilih baris yang benar untuk membuat variabel kota berisi Bandung:","options":["$kota = \"Bandung\";","kota = \"Bandung\";","$kota = Bandung;","$kota == \"Bandung\";"],"answer":0,"explain":"Lengkapnya: tanda $ untuk variabel, = untuk mengisi, petik untuk teks, dan ; untuk mengakhiri. == itu untuk membandingkan, bukan mengisi."},{"type":"tebak","prompt":"Apa yang terjadi saat kode ini jalan?","code":"echo $belumAda;","options":["Peringatan (warning), tampil kosong","Program berhenti total selamanya","Tampil angka 0","Tampil tulisan $belumAda"],"answer":0,"explain":"Variabel yang belum pernah dibuat itu kosong (null). PHP memberi warning supaya kamu tahu, tapi program tetap jalan dan yang tampil kosong."}]},{"id":2,"title":"Echo & Menampilkan Output","subtitle":"Membuat program bicara ke layar","intro":["echo adalah perintah untuk menampilkan sesuatu ke layar. Tanpa echo, variabel cuma tersimpan di ingatan program dan tidak pernah kelihatan.","Ada dua jebakan kecil: echo \"nama\" menampilkan tulisan nama apa adanya, sedangkan echo $nama menampilkan isi kotaknya. Dan untuk menyambung teks dengan variabel, PHP memakai tanda titik (.), bukan tambah."],"example":"$nama = \"Dimas\";\necho \"nama\";  // tampil: nama\necho $nama;   // tampil: Dimas\necho \"Halo, \" . $nama . \"!\"; // tampil: Halo, Dimas!","exampleNote":"Petik = tulisan apa adanya. Tanda $ tanpa petik = isi variabel. Titik (.) = menyambung teks.","simTitle":"Menyambung teks dan variabel","sim":[{"code":"$nama = \"Dimas\";","vars":{"$nama":"\"Dimas\""},"output":"","note":"Variabel disiapkan dulu. Belum ada yang tampil."},{"code":"$hobi = \"renang\";","vars":{"$nama":"\"Dimas\"","$hobi":"\"renang\""},"output":"","note":"Satu variabel lagi. Layar masih kosong karena belum ada echo."},{"code":"echo \"Nama: \" . $nama;","vars":{"$nama":"\"Dimas\"","$hobi":"\"renang\""},"output":"Nama: Dimas","note":"Tanda titik menyambung teks \"Nama: \" dengan isi $nama."},{"code":"echo \"Hobi: $hobi\";","vars":{"$nama":"\"Dimas\"","$hobi":"\"renang\""},"output":"Nama: Dimas\nHobi: renang","note":"Di dalam petik ganda, $hobi langsung dibaca isinya. Ini cara sambung yang lebih singkat."}],"questions":[{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"echo \"nama\";","options":["nama","Isi variabel $nama","Error","Kosong"],"answer":0,"explain":"Yang di dalam petik ditampilkan apa adanya, huruf per huruf. Jadi tampil tulisan nama, bukan isi variabel."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$nama = \"Dimas\";\necho $nama;","options":["$nama","nama","Dimas","Error"],"answer":2,"explain":"echo diikuti variabel (pakai $, tanpa petik) menampilkan ISI kotaknya, yaitu Dimas."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$nama = \"Dimas\";\necho \"Halo $nama\";","options":["Halo $nama","Halo Dimas","Halo nama","Error"],"answer":1,"explain":"Petik ganda itu spesial: variabel di dalamnya ikut dibaca isinya. Jadi $nama berubah jadi Dimas saat ditampilkan."},{"type":"tebak","prompt":"Apa yang tampil di layar? Perhatikan petiknya tunggal.","code":"$nama = \"Dimas\";\necho 'Halo $nama';","options":["Halo Dimas","Halo $nama","Error","Halo"],"answer":1,"explain":"Petik tunggal tidak membaca variabel. Semua yang di dalamnya ditampilkan apa adanya, termasuk tulisan $nama."},{"type":"isi","prompt":"Lengkapi operator untuk menyambung teks dengan variabel:","code":"echo \"Umur: \" ___ $umur;","options":[".","+",",","&"],"answer":0,"explain":"Di PHP, menyambung teks (concatenation) memakai titik (.). Tanda + khusus untuk menjumlah angka."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"echo 5 + 3;","options":["53","8","5 + 3","Error"],"answer":1,"explain":"Dua-duanya angka tanpa petik, jadi PHP menjumlahkannya: 5 + 3 = 8."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"echo \"5\" . \"3\";","options":["8","53","5.3","Error"],"answer":1,"explain":"Titik itu menyambung, bukan menjumlah. \"5\" ditempel \"3\" hasilnya teks \"53\"."},{"type":"perbaiki","prompt":"Kode ini error. Perbaikan yang benar adalah…","code":"$nama = \"Dimas\";\necho $nama","options":["echo $nama;","echo \"$nama\"","echo $nama:","$echo $nama;"],"answer":0,"explain":"Setiap perintah diakhiri titik koma. Tanpa itu, PHP bingung di mana perintah selesai dan memberi parse error."},{"type":"tebak","prompt":"Selain echo, print juga bisa menampilkan. Apa yang tampil?","code":"print \"Halo\";","options":["Halo","Tulisan perintahnya saja","Error","Kosong"],"answer":0,"explain":"print bekerja mirip echo untuk menampilkan teks. Di keseharian, echo lebih sering dipakai dan bisa menampilkan banyak bagian sekaligus."},{"type":"isi","prompt":"Lengkapi perintah untuk menampilkan isi $hobi:","code":"___ $hobi;","options":["echo","return","function","new"],"answer":0,"explain":"echo adalah perintah tampil. return dipakai di dalam function, function untuk membuat fungsi, new untuk membuat objek."},{"type":"tebak","prompt":"Apa yang tampil dari baris ini?","code":"// ini komentar\necho \"Halo\";","options":["Halo saja","ini komentar lalu Halo","Tidak ada, program berhenti","// ini komentar"],"answer":0,"explain":"Baris yang diawali // adalah komentar: catatan untuk manusia, dilewati PHP. Yang jalan hanya echo-nya."},{"type":"tebak","prompt":"Di browser, hasil kode ini adalah…","code":"echo \"Baris 1\";\necho \"\u003cbr>\";\necho \"Baris 2\";","options":["Dua baris terpisah","Satu baris: Baris 1\u003cbr>Baris 2","Error","Hanya Baris 1"],"answer":0,"explain":"\u003cbr> adalah tag HTML untuk pindah baris. Karena output PHP ditampilkan di browser, tag itu bekerja dan teksnya jadi dua baris."}]},{"id":3,"title":"Operator","subtitle":"Menghitung dan membandingkan","intro":["Operator adalah tanda untuk bekerja dengan nilai: + - * / untuk hitungan, % untuk sisa pembagian, dan tanda pembanding seperti ==, !=, >, \u003c untuk memeriksa keadaan.","Ada jalan pintas yang sering dipakai: $kas += 500 artinya tambahkan 500 ke $kas. Dan hati-hati: == membandingkan nilai saja, sedangkan === membandingkan nilai sekaligus tipe datanya."],"example":"$kas = 2000;\n$kas += 500;      // sekarang 2500\n$sisa = $kas % 400; // sisa bagi: 100\n$lulus = $nilai >= 70; // true atau false","exampleNote":"% (modulo) itu sisa pembagian: 2500 dibagi 400 adalah 6 sisa 100. Hasil perbandingan selalu boolean.","simTitle":"Kas kelas dihitung langkah demi langkah","sim":[{"code":"$kas = 2000;","vars":{"$kas":"2000"},"output":"","note":"Kas awal 2000."},{"code":"$kas = $kas + 500;","vars":{"$kas":"2500"},"output":"","note":"Ada yang bayar 500. Kas dihitung ulang: 2000 + 500 = 2500, disimpan lagi ke $kas."},{"code":"$kas -= 1000;","vars":{"$kas":"1500"},"output":"","note":"-= adalah jalan pintas: kurangi $kas dengan 1000 langsung. Sama seperti $kas = $kas - 1000."},{"code":"$sisa = $kas % 400;","vars":{"$kas":"1500","$sisa":"300"},"output":"","note":"% itu sisa bagi. 1500 = 3 × 400 + 300, jadi sisanya 300."},{"code":"echo $sisa;","vars":{"$kas":"1500","$sisa":"300"},"output":"300","note":"Sisa uang kas setelah dibagi rata: 300."}],"questions":[{"type":"tebak","prompt":"Berapa hasil 7 % 3?","code":"echo 7 % 3;","options":["2","1","0","3"],"answer":1,"explain":"7 dibagi 3 adalah 2 sisa 1. Tanda % mengambil SISANYA, jadi hasilnya 1."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$a = 10;\n$a += 5;\necho $a;","options":["10","5","15","105"],"answer":2,"explain":"+= artinya tambahkan ke nilai yang sudah ada. 10 + 5 = 15, disimpan lagi ke $a."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"echo \"Halo\" . \" Dunia\";","options":["Halo Dunia","HaloDunia","Error","0"],"answer":0,"explain":"Titik menyambung dua teks persis apa adanya. Spasi di awal \" Dunia\" ikut terbawa, jadi hasilnya Halo Dunia."},{"type":"tebak","prompt":"Berapa hasil pembagian ini?","code":"echo 10 / 4;","options":["2","2.5","3","0"],"answer":1,"explain":"Pembagian di PHP menghasilkan desimal kalau tidak habis dibagi: 10 / 4 = 2.5."},{"type":"tebak","prompt":"Hasil perbandingan ini adalah…","code":"var_dump(10 == \"10\");","options":["true","false"],"answer":0,"explain":"== hanya membandingkan NILAI. Angka 10 dan teks \"10\" nilainya sama, jadi true. Tipe datanya tidak diperiksa."},{"type":"tebak","prompt":"Hasil perbandingan ini adalah…","code":"var_dump(10 === \"10\");","options":["true","false"],"answer":1,"explain":"=== membandingkan nilai DAN tipe data. 10 itu integer, \"10\" itu string. Tipenya beda, jadi false. Ini perbandingan yang lebih ketat dan aman."},{"type":"isi","prompt":"Operator yang artinya 'tidak sama dengan' adalah…","code":"if ($status ___ \"hadir\") { }","options":["!=","=","==","=>"],"answer":0,"explain":"!= artinya tidak sama dengan. = itu mengisi nilai, == membandingkan sama, => dipakai di array dan function panah."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$x = 5;\n$x++;\necho $x;","options":["5","6","4","Error"],"answer":1,"explain":"++ artinya tambah satu. $x yang tadinya 5 menjadi 6. Pasangannya -- untuk kurang satu."},{"type":"tebak","prompt":"Berapa hasil pangkat ini?","code":"echo 2 ** 3;","options":["6","8","9","5"],"answer":1,"explain":"** adalah pangkat: 2 × 2 × 2 = 8."},{"type":"perbaiki","prompt":"Kode ini error. Perbaikan yang benar adalah…","code":"$total = $harga + $ongkir","options":["$total = $harga + $ongkir;","$total = $harga + $ongkir:","total = $harga + $ongkir;","$total = $harga . $ongkir;"],"answer":0,"explain":"Yang kurang cuma titik koma di akhir. Sisanya sudah benar: variabel pakai $, dan + untuk menjumlah angka."},{"type":"tebak","prompt":"Hasil logika ini adalah… (&& artinya DAN)","code":"var_dump(5 > 3 && 2 \u003c 4);","options":["true","false"],"answer":0,"explain":"&& (AND) hanya true kalau KEDUA sisi benar. 5 > 3 benar dan 2 \u003c 4 benar, jadi hasilnya true."},{"type":"tebak","prompt":"Hasil logika ini adalah… (|| artinya ATAU)","code":"var_dump(false || true);","options":["true","false"],"answer":0,"explain":"|| (OR) cukup satu sisi benar untuk jadi true. Satu sisi sudah true, jadi hasilnya true."}]},{"id":4,"title":"If / Else — Mengambil Keputusan","subtitle":"Program memilih jalan berdasarkan keadaan","intro":["if artinya: kalau keadaannya benar, jalankan blok ini. else adalah jalan cadangan kalau keadaannya salah. Di tengahnya bisa ada elseif untuk memeriksa keadaan lain berurutan dari atas.","Syaratnya ditulis di dalam kurung dan hasilnya selalu boolean. Jebakan klasik: menulis = (mengisi) padahal maksudnya == (membandingkan)."],"example":"if ($nilai >= 90) {\n    echo \"A\";\n} elseif ($nilai >= 80) {\n    echo \"B\";\n} else {\n    echo \"C\";\n}","exampleNote":"Diperiksa dari atas ke bawah. Begitu satu syarat benar, sisanya dilewati. else menangkap semua yang tidak lolos.","simTitle":"Nilai 75 diperiksa satu per satu","sim":[{"code":"$nilai = 75;","vars":{"$nilai":"75"},"output":"","note":"Nilai ujian disimpan dulu."},{"code":"if ($nilai >= 70) {","vars":{"$nilai":"75"},"output":"","note":"Syarat diperiksa: 75 >= 70 itu BENAR, jadi program masuk ke blok if."},{"code":"echo \"Lulus\";","vars":{"$nilai":"75"},"output":"Lulus","note":"Baris di dalam blok if dijalankan."},{"code":"} else { echo \"Remedial\"; }","vars":{"$nilai":"75"},"output":"Lulus","note":"else DILEWATI. Kalau if sudah benar, else tidak pernah dijalankan."}],"questions":[{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$umur = 20;\nif ($umur >= 17) {\n    echo \"Bisa KTP\";\n} else {\n    echo \"Belum bisa\";\n}","options":["Bisa KTP","Belum bisa","Dua-duanya","Error"],"answer":0,"explain":"20 >= 17 itu benar, jadi blok if yang jalan. Blok else dilewati."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$nilai = 50;\nif ($nilai >= 70) {\n    echo \"Lulus\";\n} else {\n    echo \"Remedial\";\n}","options":["Lulus","Remedial","Dua-duanya","Kosong"],"answer":1,"explain":"50 >= 70 itu salah, jadi blok if dilewati dan jalan cadangan else yang jalan: Remedial."},{"type":"isi","prompt":"Lengkapi syarat supaya lolos kalau kas minimal 5000:","code":"if ($kas ___ 5000) { echo \"Cukup\"; }","options":[">=","=","\u003c","!="],"answer":0,"explain":"Minimal 5000 artinya 5000 pun lolos, jadi pakai >= (lebih besar atau sama dengan). = itu mengisi, bukan membandingkan."},{"type":"tebak","prompt":"Huruf apa yang tampil?","code":"$nilai = 85;\nif ($nilai >= 90) {\n    echo \"A\";\n} elseif ($nilai >= 80) {\n    echo \"B\";\n} else {\n    echo \"C\";\n}","options":["A","B","C","Error"],"answer":1,"explain":"Diperiksa dari atas: 85 >= 90 salah, lanjut 85 >= 80 benar, jadi B. Pemeriksaan berhenti di situ."},{"type":"perbaiki","prompt":"Kode ini error. Perbaikan yang benar adalah…","code":"if $umur >= 17 {\n    echo \"Bisa KTP\";\n}","options":["if ($umur >= 17) {","if [$umur >= 17] {","if $umur >= (17) {","if ($umur >= 17);"],"answer":0,"explain":"Syarat if wajib dibungkus kurung biasa ( ). Kurung siku untuk array, dan titik koma setelah syarat akan membuat bloknya kosong."},{"type":"tebak","prompt":"Apa yang tampil di layar? (&& artinya DAN, kedua syarat harus benar)","code":"$hari = \"Sabtu\";\n$adaLatihan = true;\nif ($hari == \"Sabtu\" && $adaLatihan) {\n    echo \"Latihan\";\n} else {\n    echo \"Libur\";\n}","options":["Latihan","Libur","Error","Kosong"],"answer":0,"explain":"Kedua syarat benar: harinya Sabtu DAN memang ada latihan. Dengan &&, dua-duanya harus benar — dan keduanya benar."},{"type":"tebak","prompt":"Isi $status adalah… (? : adalah if singkat)","code":"$nilai = 80;\n$status = ($nilai >= 70) ? \"Lulus\" : \"Gagal\";\necho $status;","options":["Lulus","Gagal","80","true"],"answer":0,"explain":"Ini ternary, if dalam satu baris: syarat benar ambil nilai sebelum titik dua. 80 >= 70 benar, jadi Lulus."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$hari = \"Senin\";\nswitch ($hari) {\n    case \"Senin\":\n        echo \"Upacara\";\n        break;\n    default:\n        echo \"Biasa\";\n}","options":["Upacara","Biasa","Dua-duanya","Error"],"answer":0,"explain":"switch mencocokkan nilai dengan case. \"Senin\" cocok dengan case pertama, jadi Upacara. break menghentikan supaya tidak lanjut ke case lain."},{"type":"perbaiki","prompt":"Maksud kode ini membandingkan, tapi ada yang salah. Perbaikannya adalah…","code":"if ($umur = 17) {\n    echo \"Pas 17\";\n}","options":["Ganti = menjadi ==","Ganti = menjadi >=","Tambah titik koma setelah if","Hapus tanda $"],"answer":0,"explain":"= itu mengisi nilai, jadi $umur malah diisi 17 dan syaratnya selalu dianggap benar. Untuk membandingkan pakai == (atau ===)."},{"type":"tebak","prompt":"Apa yang tampil di layar? (empty memeriksa kosong)","code":"$nama = \"\";\nif (empty($nama)) {\n    echo \"Nama kosong\";\n} else {\n    echo \"Halo \" . $nama;\n}","options":["Nama kosong","Halo","Error","Kosong"],"answer":0,"explain":"$nama berisi teks kosong, jadi empty() menghasilkan true dan blok if yang jalan."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$a = 5;\n$b = 5;\nif ($a > $b) {\n    echo \"A besar\";\n} elseif ($a \u003c $b) {\n    echo \"B besar\";\n} else {\n    echo \"Sama\";\n}","options":["A besar","B besar","Sama","Error"],"answer":2,"explain":"5 tidak lebih besar dan tidak lebih kecil dari 5. Kedua syarat salah, jadi else yang jalan: Sama."},{"type":"tebak","prompt":"Apa yang tampil di layar? (|| artinya ATAU, cukup satu yang benar)","code":"$libur = false;\n$sakit = true;\nif ($libur || $sakit) {\n    echo \"Tidak masuk\";\n} else {\n    echo \"Masuk\";\n}","options":["Tidak masuk","Masuk","Error","Kosong"],"answer":0,"explain":"Dengan ||, cukup satu syarat benar. $sakit benar, jadi blok if jalan walaupun $libur salah."}]},{"id":5,"title":"Loop — Perulangan","subtitle":"Mengulang tanpa menulis berulang kali","intro":["Loop membuat program mengulang blok kode berkali-kali: menampilkan daftar anggota, menghitung total kas, dan sebagainya. Tiga yang utama: for (jumlahnya sudah tahu), while (selama syarat benar), dan foreach (khusus untuk array).","Bagian paling penting dari loop adalah sesuatu yang BERUBAH tiap putaran, misalnya $i++. Kalau tidak ada yang berubah, syaratnya tidak pernah salah dan program berputar selamanya (infinite loop)."],"example":"for ($i = 1; $i \u003c= 3; $i++) {\n    echo \"Latihan ke-$i \";\n}\n// tampil: Latihan ke-1 Latihan ke-2 Latihan ke-3","exampleNote":"for punya tiga bagian: mulai dari berapa, syarat berhenti, dan perubahan tiap putaran ($i++).","simTitle":"while berputar tiga kali","sim":[{"code":"$i = 1;","vars":{"$i":"1"},"output":"","note":"Penghitung mulai dari 1."},{"code":"while ($i \u003c= 3) {","vars":{"$i":"1"},"output":"","note":"Syarat diperiksa: 1 \u003c= 3 benar, masuk putaran pertama."},{"code":"echo \"Latihan ke-$i \";","vars":{"$i":"1"},"output":"Latihan ke-1 ","note":"Isi $i saat ini (1) ditampilkan."},{"code":"$i++; }","vars":{"$i":"2"},"output":"Latihan ke-1 ","note":"$i naik jadi 2, lalu program kembali ke atas memeriksa syarat lagi. Putaran berlanjut untuk 2 dan 3."},{"code":"// $i sekarang 4, syarat 4 \u003c= 3 salah","vars":{"$i":"4"},"output":"Latihan ke-1 Latihan ke-2 Latihan ke-3 ","note":"Setelah putaran ketiga $i jadi 4. Syaratnya salah, loop berhenti. Tanpa $i++, loop ini tidak akan pernah berhenti."}],"questions":[{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"for ($i = 1; $i \u003c= 3; $i++) {\n    echo $i;\n}","options":["123","012","111","3"],"answer":0,"explain":"$i mulai 1, naik terus selama masih \u003c= 3. Yang tampil berurutan: 1, 2, 3 lalu berhenti."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"for ($i = 0; $i \u003c 3; $i++) {\n    echo $i;\n}","options":["012","123","0123","03"],"answer":0,"explain":"Mulai dari 0, dan syaratnya \u003c 3 (ketat, 3 tidak ikut). Jadi yang tampil 0, 1, 2."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$i = 1;\nwhile ($i \u003c= 2) {\n    echo $i;\n    $i++;\n}","options":["12","1","123","Tidak berhenti"],"answer":0,"explain":"Putaran 1 tampilkan 1 lalu $i jadi 2. Putaran 2 tampilkan 2 lalu $i jadi 3. Syarat 3 \u003c= 2 salah, berhenti. Tampil: 12."},{"type":"isi","prompt":"Lengkapi bagian yang membuat loop ini bisa berhenti:","code":"for ($i = 1; $i \u003c= 5; $i___) {\n    echo $i;\n}","options":["++","--","==","+ 0"],"answer":0,"explain":"$i harus naik tiap putaran supaya suatu saat melebihi 5 dan syaratnya salah. ++ menaikkan satu per putaran."},{"type":"perbaiki","prompt":"Loop ini tidak pernah berhenti (infinite loop). Perbaikannya adalah…","code":"$i = 1;\nwhile ($i \u003c= 3) {\n    echo $i;\n}","options":["Tambahkan $i++; di dalam loop","Ganti while menjadi if","Hapus echo","Ganti \u003c= menjadi =="],"answer":0,"explain":"$i tidak pernah berubah, jadi 1 \u003c= 3 selamanya benar. Tambahkan $i++; supaya $i naik dan suatu saat syaratnya salah."},{"type":"tebak","prompt":"Apa yang tampil di layar? (foreach mengulang isi array)","code":"$buah = [\"apel\", \"jeruk\"];\nforeach ($buah as $b) {\n    echo $b;\n}","options":["apeljeruk","apel","2","Error"],"answer":0,"explain":"foreach mengambil isi array satu per satu ke $b: pertama apel, lalu jeruk. Keduanya ditampilkan berurutan."},{"type":"tebak","prompt":"Apa yang tampil di layar? (do-while: jalan dulu, periksa belakangan)","code":"$i = 10;\ndo {\n    echo \"sekali\";\n} while ($i \u003c 5);","options":["sekali","Tidak ada","sekali tampil 10 kali","Error"],"answer":0,"explain":"do-while menjalankan bloknya DULU minimal satu kali, baru memeriksa syarat. Syaratnya salah, tapi satu tampilan sudah terlanjur jalan."},{"type":"tebak","prompt":"Apa yang tampil di layar? (break menghentikan loop)","code":"for ($i = 1; $i \u003c= 5; $i++) {\n    if ($i == 3) {\n        break;\n    }\n    echo $i;\n}","options":["12","12345","123","1245"],"answer":0,"explain":"Saat $i mencapai 3, break menghentikan loop seketika. Yang sempat tampil hanya 1 dan 2."},{"type":"tebak","prompt":"Apa yang tampil di layar? (continue melewati satu putaran)","code":"for ($i = 1; $i \u003c= 4; $i++) {\n    if ($i == 2) {\n        continue;\n    }\n    echo $i;\n}","options":["134","1234","124","13"],"answer":0,"explain":"continue melewati sisa putaran itu saja. Putaran $i = 2 dilewati, sisanya jalan normal: 1, 3, 4."},{"type":"tebak","prompt":"Berapa isi $total di akhir?","code":"$total = 0;\nfor ($i = 1; $i \u003c= 3; $i++) {\n    $total += $i;\n}\necho $total;","options":["3","6","123","0"],"answer":1,"explain":"$total menampung jumlah berlari: 0 + 1 = 1, + 2 = 3, + 3 = 6. Pola ini dipakai untuk menghitung total kas dan sejenisnya."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"for ($i = 3; $i >= 1; $i--) {\n    echo $i;\n}","options":["321","123","333","Tidak tampil"],"answer":0,"explain":"Kali ini $i turun (--) dari 3 sampai 1: hitung mundur 3, 2, 1."},{"type":"tebak","prompt":"Apa yang tampil di layar? (foreach dengan kunci => nilai)","code":"$skor = [\"a\" => 10, \"b\" => 20];\nforeach ($skor as $k => $v) {\n    echo \"$k:$v \";\n}","options":["a:10 b:20","10 20","a b","Error"],"answer":0,"explain":"Dengan bentuk $k => $v, foreach memberi kunci dan nilainya sekaligus: a dengan 10, b dengan 20."}]},{"id":6,"title":"Array — Menyimpan Banyak Data","subtitle":"Satu variabel, banyak isi","intro":["Array adalah variabel yang isinya banyak, seperti daftar. Tiap isi punya nomor urut bernama index, dan index selalu mulai dari 0 — isi pertama itu nomor 0, bukan 1.","Ada juga array asosiatif yang kuncinya teks, misalnya $siswa[\"nama\"]. Array adalah jembatan ke database: data dari tabel selalu datang dalam bentuk array."],"example":"$anggota = [\"Karina\", \"Sabrina\", \"Tania\"];\necho $anggota[0]; // Karina\n$anggota[] = \"Hendra\";\necho count($anggota); // 4","exampleNote":"count() menghitung jumlah isi. $anggota[] = ... menambahkan isi baru di urutan terakhir.","simTitle":"Daftar anggota bertambah","sim":[{"code":"$anggota = [\"Karina\", \"Sabrina\", \"Tania\"];","vars":{"$anggota":"[\"Karina\", \"Sabrina\", \"Tania\"]"},"output":"","note":"Satu variabel menampung tiga nama. Karina index 0, Sabrina 1, Tania 2."},{"code":"echo $anggota[0];","vars":{"$anggota":"[\"Karina\", \"Sabrina\", \"Tania\"]"},"output":"Karina","note":"Index mulai dari 0, jadi isi pertama adalah $anggota[0]."},{"code":"$anggota[] = \"Hendra\";","vars":{"$anggota":"[\"Karina\", \"Sabrina\", \"Tania\", \"Hendra\"]"},"output":"Karina","note":"Kurung kosong menambahkan isi baru di akhir, jadi index 3."},{"code":"echo count($anggota);","vars":{"$anggota":"[\"Karina\", \"Sabrina\", \"Tania\", \"Hendra\"]"},"output":"4","note":"count() menghitung isinya: sekarang ada 4 anggota."}],"questions":[{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$warna = [\"merah\", \"biru\", \"hijau\"];\necho $warna[1];","options":["merah","biru","hijau","Error"],"answer":1,"explain":"Index mulai dari 0: merah itu 0, biru itu 1, hijau itu 2. Jadi $warna[1] adalah biru."},{"type":"tebak","prompt":"Berapa hasil count ini?","code":"$a = [\"x\", \"y\", \"z\"];\necho count($a);","options":["2","3","0","Error"],"answer":1,"explain":"count menghitung jumlah isi array: ada tiga isi (x, y, z), jadi 3 — walaupun index terakhirnya 2."},{"type":"isi","prompt":"Lengkapi index untuk mengambil isi PERTAMA array:","code":"echo $buah[___];","options":["0","1","first","-1"],"answer":0,"explain":"Index selalu mulai dari 0. Isi pertama = index 0, isi kedua = index 1, dan seterusnya."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$siswa = [\"nama\" => \"Dimas\", \"umur\" => 22];\necho $siswa[\"nama\"];","options":["Dimas","nama","22","Error"],"answer":0,"explain":"Ini array asosiatif: kuncinya teks, bukan nomor. Kunci \"nama\" menyimpan nilai Dimas."},{"type":"tebak","prompt":"Setelah kode ini, isi terakhir $arr adalah…","code":"$arr = [\"a\", \"b\"];\n$arr[] = \"baru\";","options":["baru","b","a","Error"],"answer":0,"explain":"$arr[] = ... selalu menambahkan di urutan paling akhir. Sekarang isinya a, b, baru."},{"type":"perbaiki","prompt":"Kode ini error. Perbaikan yang benar adalah…","code":"$buah = \"apel\", \"jeruk\";","options":["$buah = [\"apel\", \"jeruk\"];","$buah = \"apel\" . \"jeruk\";","$buah[] = \"apel\", \"jeruk\";","buah = [\"apel\", \"jeruk\"];"],"answer":0,"explain":"Banyak nilai dalam satu variabel harus dibungkus kurung siku jadi array. Tanpa itu, PHP tidak tahu nilai-nilai itu satu kelompok."},{"type":"tebak","prompt":"Hasil pemeriksaan ini adalah… (in_array mencari isi)","code":"$buah = [\"apel\", \"jeruk\"];\nvar_dump(in_array(\"jeruk\", $buah));","options":["true","false"],"answer":0,"explain":"in_array memeriksa apakah sebuah nilai ada di dalam array. jeruk ada, jadi true."},{"type":"tebak","prompt":"Apa yang tampil di layar? (array di dalam array)","code":"$kelas = [\n    [\"Karina\", 80],\n    [\"Sabrina\", 90],\n];\necho $kelas[1][0];","options":["Sabrina","Karina","90","Error"],"answer":0,"explain":"Dua kurung untuk dua tingkat: $kelas[1] adalah baris kedua [Sabrina, 90], lalu [0] mengambil isi pertamanya: Sabrina."},{"type":"tebak","prompt":"Setelah diurutkan dengan sort, isi pertama adalah…","code":"$a = [3, 1, 2];\nsort($a);\necho $a[0];","options":["3","1","2","Error"],"answer":1,"explain":"sort mengurutkan dari kecil ke besar: 1, 2, 3. Index 0 sekarang berisi 1."},{"type":"tebak","prompt":"Berapa jumlah isi $a sekarang?","code":"$a = [\"satu\"];\narray_push($a, \"dua\", \"tiga\");\necho count($a);","options":["1","2","3","Error"],"answer":2,"explain":"array_push menambahkan isi ke akhir, bisa lebih dari satu sekaligus. 1 isi awal + 2 baru = 3."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"$nilai = [80, 90];\necho $nilai[0] + $nilai[1];","options":["170","8090","80","Error"],"answer":0,"explain":"Isi array yang berupa angka bisa langsung dihitung: 80 + 90 = 170."},{"type":"tebak","prompt":"Berapa isi $total di akhir?","code":"$kas = [10, 20, 30];\n$total = 0;\nforeach ($kas as $k) {\n    $total += $k;\n}\necho $total;","options":["30","60","102030","3"],"answer":1,"explain":"foreach mengambil satu per satu dan dijumlahkan ke $total: 10 + 20 + 30 = 60. Ini pola menghitung total dari daftar."}]},{"id":7,"title":"Function — Resep yang Dipakai Ulang","subtitle":"Tulis sekali, panggil berkali-kali","intro":["Function adalah blok kode yang dikasih nama, seperti resep. Ditulis sekali, lalu dipanggil berkali-kali dengan bahan (parameter) yang berbeda. return adalah cara function mengembalikan hasil ke pemanggilnya.","Variabel di dalam function itu lokal: hanya hidup di dalam function. Ini menjaga kode tetap rapi — dan pola pikir yang sama dipakai Laravel di controller."],"example":"function luasPersegi($sisi) {\n    return $sisi * $sisi;\n}\necho luasPersegi(4); // 16\necho luasPersegi(5); // 25","exampleNote":"Satu resep, dua kali pakai, hasil beda karena bahannya beda. Tanpa return, function tidak mengembalikan apa-apa.","simTitle":"Function sapa dipanggil","sim":[{"code":"function sapa($nama) {","vars":{},"output":"","note":"Function didefinisikan. Baris ini TIDAK menjalankan apa-apa, cuma mendaftarkan resepnya."},{"code":"    return \"Halo, \" . $nama;","vars":{},"output":"","note":"Isi resep: kembalikan teks Halo yang disambung dengan bahan $nama."},{"code":"}","vars":{},"output":"","note":"Definisi selesai. Layar masih kosong karena function belum dipanggil."},{"code":"$pesan = sapa(\"Dimas\");","vars":{"$pesan":"\"Halo, Dimas\""},"output":"","note":"Sekarang function DIPANGGIL dengan bahan \"Dimas\". Hasil return-nya disimpan ke $pesan."},{"code":"echo $pesan;","vars":{"$pesan":"\"Halo, Dimas\""},"output":"Halo, Dimas","note":"Hasilnya ditampilkan."}],"questions":[{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"function tambah($a, $b) {\n    return $a + $b;\n}\necho tambah(3, 4);","options":["7","34","0","Error"],"answer":0,"explain":"Bahan 3 dan 4 masuk sebagai $a dan $b, dijumlahkan, dan return mengirim 7 kembali ke echo."},{"type":"tebak","prompt":"Apa yang tampil, dan isi $x adalah…","code":"function halo() {\n    echo \"Halo\";\n}\n$x = halo();","options":["Tampil Halo, $x kosong (null)","Tidak tampil, $x berisi Halo","Tampil Halo, $x berisi Halo","Error"],"answer":0,"explain":"echo di dalam function langsung tampil saat dipanggil. Tapi tanpa return, tidak ada yang dikembalikan, jadi $x kosong (null)."},{"type":"isi","prompt":"Lengkapi kata kunci untuk membuat function:","code":"___ sapa() {\n    echo \"Halo\";\n}","options":["function","echo","class","return"],"answer":0,"explain":"Function selalu diawali kata kunci function, diikuti nama dan kurung untuk parameter."},{"type":"tebak","prompt":"Apa yang tampil di layar? (parameter punya nilai bawaan)","code":"function sapa($nama = \"Tamu\") {\n    return \"Halo, \" . $nama;\n}\necho sapa();","options":["Halo, Tamu","Halo,","Error","Kosong"],"answer":0,"explain":"Parameter $nama punya nilai bawaan \"Tamu\". Dipanggil tanpa bahan, nilai bawaan itu yang dipakai."},{"type":"perbaiki","prompt":"Function ini selalu mengembalikan kosong. Perbaikannya adalah…","code":"function luas($p, $l) {\n    $p * $l;\n}","options":["Ganti $p * $l; menjadi return $p * $l;","Tambahkan echo sebelum function","Hapus parameter $p dan $l","Ganti function menjadi class"],"answer":0,"explain":"Hitungannya dilakukan tapi dibuang, karena tidak ada return. Hasil harus dikembalikan dengan return supaya bisa dipakai pemanggil."},{"type":"tebak","prompt":"Apa yang terjadi? ($x dibuat di LUAR function)","code":"$x = 10;\nfunction coba() {\n    echo $x;\n}\ncoba();","options":["Warning, tampil kosong — $x luar tidak terlihat dari dalam","Tampil 10","Tampil 0","Program berhenti total"],"answer":0,"explain":"Variabel di luar function tidak otomatis terlihat dari dalam (scope). Di dalam function, $x dianggap belum ada. Ini disengaja supaya function tidak saling mengganggu."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"function kuadrat($n) {\n    return $n * $n;\n}\necho kuadrat(3) + kuadrat(2);","options":["13","25","10","Error"],"answer":0,"explain":"kuadrat(3) menghasilkan 9, kuadrat(2) menghasilkan 4. Hasil function bisa langsung dihitung: 9 + 4 = 13."},{"type":"tebak","prompt":"Apa yang tampil di layar? (return menghentikan function)","code":"function cekUmur($umur) {\n    if ($umur \u003c 17) {\n        return \"Belum cukup\";\n    }\n    return \"Cukup umur\";\n}\necho cekUmur(15);","options":["Belum cukup","Cukup umur","Dua-duanya","Kosong"],"answer":0,"explain":"Begitu return dijalankan, function langsung selesai — baris di bawahnya tidak dilanjutkan. Umur 15 berhenti di return pertama."},{"type":"tebak","prompt":"Berapa hasil function bawaan strlen ini? (menghitung panjang teks)","code":"echo strlen(\"Dimas\");","options":["4","5","6","1"],"answer":1,"explain":"strlen menghitung jumlah huruf: D-i-m-a-s ada 5. PHP menyediakan banyak function bawaan seperti ini, tinggal pakai."},{"type":"tebak","prompt":"Apa yang tampil di layar?","code":"echo strtoupper(\"php\");","options":["php","PHP","Php","Error"],"answer":1,"explain":"strtoupper mengubah semua huruf jadi huruf besar. Pasangannya strtolower untuk huruf kecil."},{"type":"tebak","prompt":"Berapa hasil pemanggilan ini? (function menerima array)","code":"function total($arr) {\n    $t = 0;\n    foreach ($arr as $v) {\n        $t += $v;\n    }\n    return $t;\n}\necho total([10, 20, 30]);","options":["30","60","3","Error"],"answer":1,"explain":"Array masuk sebagai satu bahan, di dalamnya di-loop dan dijumlahkan: 10 + 20 + 30 = 60."},{"type":"tebak","prompt":"Apa yang tampil di layar? (fn adalah function panah, bentuk singkat)","code":"$kali2 = fn($x) => $x * 2;\necho $kali2(4);","options":["6","8","4","Error"],"answer":1,"explain":"Arrow function adalah function singkat satu baris: bahan $x dikali 2 dan langsung dikembalikan. 4 × 2 = 8."}]},{"id":8,"title":"Form, GET & POST","subtitle":"Menerima kiriman dari pengguna","intro":["Form HTML mengirim data ke PHP. Kalau form memakai method POST, datanya dibaca lewat $_POST; kalau GET, lewat $_GET dan datanya terlihat di URL. Nama input di form adalah kunci untuk mengambil nilainya.","Dua kebiasaan wajib: periksa dulu datanya ada dan tidak kosong (isset, empty), dan tampilkan kembali data dari pengguna dengan htmlspecialchars supaya script jahat tidak ikut jalan (XSS)."],"example":"\u003cform method=\"post\" action=\"simpan.php\">\n  \u003cinput type=\"text\" name=\"nama\">\n  \u003cbutton type=\"submit\">Simpan\u003c/button>\n\u003c/form>\n\n\u003c?php\n$nama = $_POST['nama'];\necho \"Halo, \" . $nama;","exampleNote":"name=\"nama\" di form adalah kunci: PHP membacanya dengan $_POST['nama']. Tanpa atribut name, data tidak terkirim.","simTitle":"Form pendaftaran dikirim","sim":[{"code":"// Pengguna mengisi form: nama = Dimas, lalu klik Simpan","vars":{},"output":"","note":"Form memakai method POST, jadi data terkirim diam-diam, tidak terlihat di URL."},{"code":"$nama = $_POST['nama'];","vars":{"$nama":"\"Dimas\""},"output":"","note":"PHP mengambil kiriman dengan kunci yang sama seperti atribut name di form."},{"code":"if ($nama == \"\") { echo \"Nama wajib diisi\"; }","vars":{"$nama":"\"Dimas\""},"output":"","note":"Validasi: nama tidak kosong, jadi pesan error dilewati."},{"code":"echo \"Halo, \" . $nama;","vars":{"$nama":"\"Dimas\""},"output":"Halo, Dimas","note":"Data dari form berhasil ditampilkan. Inilah alur dasar semua form: kirim → ambil → periksa → pakai."}],"questions":[{"type":"tebak","prompt":"Form memakai method=\"post\". Datanya dibaca PHP dengan…","options":["$_POST","$_GET","$_FORM","$POST"],"answer":0,"explain":"Method form dan cara membacanya harus sepasang: POST dibaca $_POST, GET dibaca $_GET. Keduanya array bawaan PHP (superglobal)."},{"type":"tebak","prompt":"Alamat di browser: detail.php?id=5 — nilai 5 dibaca dengan…","code":"// URL: detail.php?id=5","options":["$_GET['id']","$_POST['id']","$_URL['id']","$id"],"answer":0,"explain":"Data yang menempel di URL (setelah tanda ?) adalah kiriman GET. Kuncinya adalah nama sebelum =, nilainya sesudahnya."},{"type":"isi","prompt":"Lengkapi kunci untuk mengambil input bernama email dari form POST:","code":"$email = $_POST['___'];","options":["email","input","form","value"],"answer":0,"explain":"Kuncinya harus persis sama dengan atribut name pada input-nya: name=\"email\" dibaca $_POST['email']."},{"type":"tebak","prompt":"Perbedaan GET dan POST yang benar adalah…","options":["GET terlihat di URL, POST tidak terlihat","POST terlihat di URL, GET tidak","GET hanya untuk angka","POST lebih lambat selalu"],"answer":0,"explain":"GET menempel di URL sehingga terlihat dan bisa di-bookmark — cocok untuk pencarian. POST tersembunyi di badan kiriman — wajib untuk password dan data penting."},{"type":"perbaiki","prompt":"Kode ini error. Perbaikan yang benar adalah…","code":"$nama = $_POST[nama];","options":["$nama = $_POST['nama'];","$nama = $_POST[nama];","$nama = POST['nama'];","nama = $_POST['nama'];"],"answer":0,"explain":"Kunci array yang berupa teks wajib pakai petik: $_POST['nama']. Tanpa petik, PHP mengira nama itu konstanta dan memberi error."},{"type":"tebak","prompt":"Maksud pemeriksaan ini adalah…","code":"if (isset($_POST['kirim'])) {\n    // proses data\n}","options":["Form sudah dikirim (tombol kirim ditekan)","Form masih kosong","Menghapus data form","Membuat tombol kirim"],"answer":0,"explain":"isset memeriksa apakah sebuah nilai ada. Kode proses data biasanya dibungkus pemeriksaan ini supaya hanya jalan setelah form benar-benar dikirim."},{"type":"tebak","prompt":"htmlspecialchars dipakai saat menampilkan data dari pengguna supaya…","code":"echo htmlspecialchars($komentar);","options":["Script jahat tampil sebagai teks biasa, tidak ikut jalan","Teks jadi huruf besar","Data tersimpan ke database","Form terkirim lebih cepat"],"answer":0,"explain":"Tanpa ini, pengguna iseng bisa menyisipkan script lewat form (serangan XSS) dan script itu jalan di browser orang lain. htmlspecialchars menonaktifkannya."},{"type":"tebak","prompt":"Pengguna mengirim form tapi kolom nama dikosongkan. Hasil empty ini adalah…","code":"var_dump(empty($_POST['nama']));","options":["true","false"],"answer":0,"explain":"Kolom kosong mengirim teks kosong, dan empty() menganggapnya kosong: true. Pemeriksaan ini dipakai untuk validasi 'wajib diisi'."},{"type":"tebak","prompt":"Form login berisi password. Method yang seharusnya dipakai adalah…","options":["POST, supaya password tidak terlihat di URL","GET, supaya bisa di-bookmark","Bebas, sama saja","Password tidak perlu form"],"answer":0,"explain":"URL tersimpan di riwayat browser dan log server. Password lewat GET akan terlihat di mana-mana. Selalu POST untuk data rahasia."},{"type":"tebak","prompt":"Isi $id adalah… (hati-hati tipenya)","code":"// URL: detail.php?id=5\n$id = $_GET['id'];\nvar_dump($id);","options":["string \"5\"","integer 5","boolean true","array"],"answer":0,"explain":"Semua kiriman GET dan POST selalu berupa teks (string), walaupun isinya angka. Kalau mau dihitung, PHP akan mengubahnya otomatis saat operasi hitung."},{"type":"tebak","prompt":"Atribut action=\"simpan.php\" pada form artinya…","code":"\u003cform method=\"post\" action=\"simpan.php\">","options":["Data form dikirim ke file simpan.php","Form disimpan sebagai file","Tombolnya bernama simpan","Form tampil di simpan.php saja"],"answer":0,"explain":"action menentukan alamat tujuan kiriman. File itulah yang akan membaca $_POST dan memproses datanya."},{"type":"tebak","prompt":"Sebuah input tidak punya atribut name. Yang terjadi adalah…","code":"\u003cinput type=\"text\">","options":["Datanya tidak terkirim dan tidak bisa dibaca PHP","Tetap terkirim dengan kunci otomatis","Form tidak bisa tampil","PHP memberi nama sendiri"],"answer":0,"explain":"name adalah identitas input saat pengiriman. Tanpa name, nilai yang diketik pengguna hilang begitu saja — form terlihat normal tapi data tidak pernah sampai."}]},{"id":9,"title":"Database & CRUD","subtitle":"Data disimpan beneran, bukan hilang saat ditutup","intro":["Database menyimpan data secara permanen di tabel: baris untuk tiap catatan, kolom untuk tiap jenis informasi. Empat operasi dasarnya disebut CRUD: Create (tambah), Read (baca), Update (ubah), Delete (hapus) — di SQL bentuknya INSERT, SELECT, UPDATE, DELETE.","Di PHP modern, koneksinya memakai PDO, dan query-nya disiapkan dengan prepare: nilai dari pengguna dimasukkan lewat tanda ? supaya tidak bisa membajak query (SQL injection). Aplikasi petanque dan proyek kas kelas bekerja persis dengan pola ini."],"example":"$stmt = $pdo->prepare(\n  \"INSERT INTO anggota (nama) VALUES (?)\"\n);\n$stmt->execute([\"Fikri\"]);\n\n$rows = $pdo->query(\"SELECT * FROM anggota\")\n            ->fetchAll();","exampleNote":"Tanda ? adalah tempat nilai yang aman: nilai pengguna tidak pernah dicampur langsung ke teks query.","simTitle":"Menambah anggota lalu membacanya lagi","sim":[{"code":"$pdo = new PDO(\"mysql:host=localhost;dbname=kelas\", \"root\", \"\");","vars":{},"output":"","note":"Koneksi ke database dibuka (di web ini disimulasikan — tidak ada database sungguhan yang disentuh)."},{"code":"$stmt = $pdo->prepare(\"INSERT INTO anggota (nama) VALUES (?)\");","vars":{},"output":"","note":"Query disiapkan dulu. Tanda ? adalah lubang tempat nilai akan dimasukkan dengan aman."},{"code":"$stmt->execute([\"Fikri\"]);","vars":{"tabel_anggota":"1 baris: Fikri"},"output":"","note":"Query dijalankan dengan nilai Fikri. Satu baris baru masuk ke tabel anggota — dan tersimpan permanen."},{"code":"$rows = $pdo->query(\"SELECT * FROM anggota\")->fetchAll();","vars":{"$rows":"[[\"nama\" => \"Fikri\"]]","tabel_anggota":"1 baris: Fikri"},"output":"","note":"SELECT mengambil data dari tabel. Hasilnya selalu berupa array."},{"code":"echo count($rows);","vars":{"$rows":"[[\"nama\" => \"Fikri\"]]","tabel_anggota":"1 baris: Fikri"},"output":"1","note":"Ada 1 baris data. Tutup browser lalu buka lagi, data ini tetap ada — beda dengan variabel biasa."}],"questions":[{"type":"tebak","prompt":"Dalam CRUD, huruf C (Create) di SQL adalah perintah…","options":["INSERT","SELECT","UPDATE","DELETE"],"answer":0,"explain":"Pasangan CRUD dan SQL: Create = INSERT, Read = SELECT, Update = UPDATE, Delete = DELETE. Empat ini fondasi semua aplikasi data."},{"type":"tebak","prompt":"Query untuk mengambil SEMUA data dari tabel anggota adalah…","options":["SELECT * FROM anggota","GET ALL anggota","INSERT INTO anggota","SHOW anggota *"],"answer":0,"explain":"SELECT memilih kolom (* artinya semua kolom), FROM menentukan tabelnya. Hasilnya semua baris di tabel anggota."},{"type":"isi","prompt":"Lengkapi perintah untuk mengubah data anggota:","code":"___ anggota SET nama = ? WHERE id = ?","options":["UPDATE","CHANGE","INSERT","SELECT"],"answer":0,"explain":"UPDATE mengubah baris yang sudah ada. Bagian WHERE menentukan baris mana — tanpa WHERE, SEMUA baris ikut berubah. Hati-hati."},{"type":"tebak","prompt":"Perintah untuk menghapus baris anggota dengan id 3 adalah…","options":["DELETE FROM anggota WHERE id = 3","REMOVE anggota 3","DELETE anggota","DROP anggota WHERE id = 3"],"answer":0,"explain":"DELETE FROM menghapus baris, WHERE memilih barisnya. DROP itu menghapus seluruh tabelnya — beda jauh dan berbahaya."},{"type":"tebak","prompt":"Alasan utama memakai prepare dan tanda ? adalah…","code":"$stmt = $pdo->prepare(\"SELECT * FROM anggota WHERE id = ?\");","options":["Mencegah SQL injection — nilai pengguna tidak bisa membajak query","Query jadi lebih pendek","Database jadi tidak perlu password","Hasilnya otomatis terurut"],"answer":0,"explain":"Kalau nilai pengguna dicampur langsung ke teks query, pengguna jahat bisa menyisipkan perintah SQL sendiri. Dengan ?, nilai selalu diperlakukan sebagai data, bukan perintah."},{"type":"perbaiki","prompt":"Kode ini berbahaya. Perbaikan yang benar adalah…","code":"$sql = \"SELECT * FROM anggota WHERE nama = '\" . $_POST['nama'] . \"'\";","options":["Pakai prepare dengan tanda ? lalu execute([$_POST['nama']])","Tambahkan titik koma di akhir","Ganti petik ganda jadi petik tunggal","Hapus $_POST, tulis nama langsung"],"answer":0,"explain":"Menyambung kiriman pengguna langsung ke query membuka pintu SQL injection. Pola amannya selalu: prepare dengan ?, nilai diserahkan lewat execute."},{"type":"tebak","prompt":"Query ini mengambil data apa?","code":"SELECT * FROM anggota WHERE id = 3","options":["Hanya baris dengan id 3","Tiga baris pertama","Semua baris, id diabaikan","Kolom id saja"],"answer":0,"explain":"WHERE menyaring baris: hanya yang memenuhi syarat yang diambil. id = 3 berarti tepat satu baris (id itu unik)."},{"type":"tebak","prompt":"ORDER BY nama ASC mengurutkan hasil…","code":"SELECT * FROM anggota ORDER BY nama ASC","options":["Nama dari A ke Z","Nama dari Z ke A","Berdasarkan id terbesar","Acak"],"answer":0,"explain":"ASC (ascending) mengurutkan naik: untuk teks berarti A ke Z. Kebalikannya DESC, dari Z ke A atau besar ke kecil."},{"type":"tebak","prompt":"LIMIT 5 pada query artinya…","code":"SELECT * FROM anggota LIMIT 5","options":["Hasilnya maksimal 5 baris","Hanya kolom ke-5","Query jalan 5 kali","Data ke-5 yang diambil"],"answer":0,"explain":"LIMIT membatasi jumlah baris hasil. Dipakai untuk pagination, misalnya menampilkan 10 data per halaman."},{"type":"tebak","prompt":"fetchAll() mengembalikan…","code":"$rows = $stmt->fetchAll();","options":["Array berisi semua baris hasil","Satu teks panjang","Jumlah baris saja","Baris terakhir saja"],"answer":0,"explain":"Hasil SELECT selalu datang sebagai array berisi baris-baris, dan tiap baris adalah array asosiatif kolom => nilai. Tinggal di-loop dengan foreach untuk ditampilkan."},{"type":"tebak","prompt":"Cara modern PHP terhubung ke MySQL adalah dengan…","options":["PDO","echo","FTP","Cookies"],"answer":0,"explain":"PDO (PHP Data Objects) adalah cara standar dan aman, mendukung prepare. Alternatifnya mysqli. Keduanya jauh lebih aman dari cara lama mysql_* yang sudah dihapus."},{"type":"tebak","prompt":"PRIMARY KEY pada tabel gunanya adalah…","options":["Penanda unik untuk tiap baris, tidak boleh sama","Kata sandi tabel","Kolom pertama selalu","Membuat tabel berwarna"],"answer":0,"explain":"Primary key (biasanya kolom id) memastikan tiap baris bisa ditunjuk dengan pasti — syarat supaya UPDATE dan DELETE mengenai baris yang tepat."}]},{"id":10,"title":"OOP — Class & Objek","subtitle":"Kode ditata seperti benda nyata","intro":["OOP (Object-Oriented Programming) menata kode sebagai benda: class adalah cetakannya, objek adalah benda hasil cetakan itu. Satu cetakan Anggota bisa menghasilkan banyak objek anggota, masing-masing dengan datanya sendiri.","Di dalam class ada properti (data, seperti $nama) dan method (perilaku, function di dalam class). Laravel dibangun penuh dengan OOP — model, controller, semuanya class."],"example":"class Anggota {\n    public $nama;\n    public function sapa() {\n        return \"Halo, \" . $this->nama;\n    }\n}\n$a = new Anggota();\n$a->nama = \"Karina\";\necho $a->sapa(); // Halo, Karina","exampleNote":"new membuat objek dari class. Tanda -> mengambil properti atau method milik objek. $this artinya 'objek ini sendiri'.","simTitle":"Membuat objek anggota pertama","sim":[{"code":"class Anggota { public $nama; }","vars":{},"output":"","note":"Class didefinisikan: cetakan bernama Anggota dengan satu properti $nama. Belum ada benda yang dibuat."},{"code":"$a = new Anggota();","vars":{"$a":"objek Anggota"},"output":"","note":"new mencetak satu objek dari cetakan itu dan menyimpannya ke $a. Properti $nama masih kosong."},{"code":"$a->nama = \"Karina\";","vars":{"$a":"objek Anggota","$a->nama":"\"Karina\""},"output":"","note":"Tanda -> masuk ke dalam objek: properti nama milik $a diisi Karina."},{"code":"echo $a->nama;","vars":{"$a":"objek Anggota","$a->nama":"\"Karina\""},"output":"Karina","note":"Mengambil properti dari objek yang sama menampilkan isinya."}],"questions":[{"type":"tebak","prompt":"Dalam OOP, class adalah…","options":["Cetakan / blueprint untuk membuat objek","Database","Nama lain variabel","File HTML"],"answer":0,"explain":"Class adalah rancangannya, objek adalah benda jadinya. Seperti cetakan kue dan kuenya: satu cetakan bisa membuat banyak kue."},{"type":"isi","prompt":"Lengkapi kode untuk membuat objek dari class Mobil:","code":"$mobil = ___ Mobil();","options":["new","class","echo","make"],"answer":0,"explain":"Kata kunci new mencetak objek baru dari class. Tanpa new, tidak ada objek yang tercipta."},{"type":"tebak","prompt":"Kode $a->nama artinya…","code":"$a->nama = \"Karina\";","options":["Properti nama milik objek $a","Mengurangi $a dengan $nama","Function bernama nama","Membuat class baru"],"answer":0,"explain":"Tanda -> (panah) mengambil sesuatu dari dalam objek: properti atau method milik objek itu."},{"type":"tebak","prompt":"Method adalah…","options":["Function yang tinggal di dalam class","Nama database","Properti khusus","Jenis loop"],"answer":0,"explain":"Method adalah perilaku benda itu: function yang didefinisikan di dalam class dan dipanggil lewat objek, misalnya $a->sapa()."},{"type":"tebak","prompt":"Method khusus __construct berjalan saat…","code":"class Anggota {\n    public function __construct($nama) {\n        $this->nama = $nama;\n    }\n}","options":["Objek dibuat dengan new","Program ditutup","Method lain dipanggil","Tidak pernah jalan"],"answer":0,"explain":"__construct adalah constructor: jalan otomatis tepat saat new membuat objek. Biasanya dipakai mengisi properti awal, seperti nama di contoh ini."},{"type":"perbaiki","prompt":"Kode ini salah. Perbaikan yang benar adalah…","code":"Anggota->nama = \"Karina\";","options":["$a = new Anggota(); lalu $a->nama = \"Karina\";","Anggota::nama = \"Karina\";","$Anggota->nama = \"Karina\"; tanpa new","class->nama = \"Karina\";"],"answer":0,"explain":"Properti diisi lewat OBJEK, bukan lewat nama class. Objek harus dibuat dulu dengan new, baru propertinya bisa diisi lewat tanda ->."},{"type":"tebak","prompt":"Properti private diakses dari luar class akan…","code":"class Dompet {\n    private $saldo = 100;\n}\n$d = new Dompet();\necho $d->saldo;","options":["Error — private hanya untuk di dalam class","Tampil 100","Tampil 0","Tampil kosong tanpa error"],"answer":0,"explain":"private mengunci properti supaya hanya method di dalam class yang boleh menyentuhnya. public sebaliknya, bebas diakses. Ini disebut encapsulation."},{"type":"tebak","prompt":"Kata kunci extends artinya…","code":"class AnggotaAktif extends Anggota { }","options":["Class baru mewarisi isi class induknya","Menghapus class","Menggabungkan dua database","Membuat objek"],"answer":0,"explain":"extends adalah pewarisan (inheritance): AnggotaAktif mendapat semua properti dan method Anggota, lalu boleh menambah miliknya sendiri."},{"type":"tebak","prompt":"Di dalam method, $this->nama merujuk ke…","code":"public function sapa() {\n    return \"Halo, \" . $this->nama;\n}","options":["Properti nama milik objek yang sedang memanggil","Variabel global $nama","Class lain","Nama function"],"answer":0,"explain":"$this berarti 'saya sendiri' — objek yang sedang menjalankan method itu. Jadi $this->nama adalah nama milik objek tersebut."},{"type":"tebak","prompt":"Dua objek dibuat dari class yang sama, lalu nama $a diubah. Isi $b adalah…","code":"$a = new Anggota();\n$b = new Anggota();\n$a->nama = \"Karina\";\n$b->nama = \"Sabrina\";\n$a->nama = \"Tania\";\necho $b->nama;","options":["Sabrina","Tania","Karina","Error"],"answer":0,"explain":"Tiap objek punya datanya sendiri-sendiri. Mengubah milik $a tidak menyentuh milik $b. $b tetap Sabrina."},{"type":"tebak","prompt":"Method static dipanggil dengan cara…","code":"class Hitung {\n    public static function tambah($a, $b) {\n        return $a + $b;\n    }\n}","options":["Hitung::tambah(2, 3) — tanpa membuat objek","Harus new dulu selalu","echo tambah()","Tidak bisa dipanggil"],"answer":0,"explain":"static milik class-nya langsung, bukan milik objek. Dipanggil dengan NamaClass::method() tanpa new. Berguna untuk function pembantu."},{"type":"tebak","prompt":"Keuntungan utama menata kode dengan OOP adalah…","options":["Kode rapi seperti benda nyata dan bisa dipakai ulang","Program pasti tanpa error","Tidak perlu database","Sintaks jadi lebih pendek selalu"],"answer":0,"explain":"OOP membuat program besar tetap teratur: tiap benda mengurus datanya sendiri, dan cetakan yang sama dipakai ulang. Itulah kenapa Laravel dibangun dengan OOP."}]},{"id":11,"title":"Debugging — Membaca & Memperbaiki Error","subtitle":"Error itu petunjuk, bukan musuh","intro":["Semua programmer bertemu error setiap hari. Bedanya, yang berpengalaman membaca pesan error-nya: di situ tertulis JENIS error dan NOMOR BARISNYA. Parse error berarti ada kesalahan tulis (sintaks) dan program tidak jalan sama sekali.","Alat utama debugging adalah var_dump: ia menunjukkan isi sekaligus tipe data variabel. Alurnya selalu sama: baca pesan error, pergi ke baris yang disebut, periksa sekitar situ, perbaiki, jalankan lagi."],"example":"Parse error: syntax error,\nunexpected end of file\nin C:\\laragon\\www\\latihan.php on line 7","exampleNote":"Baca dari jenisnya: Parse error = kesalahan tulis. 'unexpected end of file' biasanya berarti ada kurung atau petik yang belum ditutup. Nomor baris memberi tahu tempat mencarinya.","simTitle":"Dari error menjadi jalan lagi","sim":[{"code":"$nama = \"Dimas\"","vars":{},"output":"","note":"Baris ini kurang titik koma di akhir. Kesalahan kecil, akibatnya besar."},{"code":"echo $nama;","vars":{},"output":"Parse error","note":"PHP berhenti total: parse error. Program tidak jalan sama sekali, bahkan baris yang benar pun tidak dijalankan."},{"code":"// Perbaiki: tambahkan ; di baris pertama","vars":{},"output":"","note":"Pesan error menyebut barisnya. Pergi ke sana, tambahkan titik koma yang hilang."},{"code":"$nama = \"Dimas\"; echo $nama;","vars":{"$nama":"\"Dimas\""},"output":"Dimas","note":"Setelah diperbaiki, program jalan normal. Begitulah siklus debugging: error → baca → perbaiki → jalan lagi."}],"questions":[{"type":"tebak","prompt":"Parse error artinya…","options":["Ada kesalahan tulis (sintaks), program tidak jalan sama sekali","Database penuh","Internet putus","Variabelnya salah nama"],"answer":0,"explain":"Parse error terjadi sebelum program jalan: PHP gagal membaca kodenya, biasanya karena titik koma, kurung, atau petik yang kurang. Perbaiki tulisannya dulu."},{"type":"tebak","prompt":"var_dump dipakai untuk…","code":"var_dump($umur);","options":["Melihat isi sekaligus tipe data variabel","Menghapus variabel","Menampilkan halaman HTML","Menghubungkan database"],"answer":0,"explain":"var_dump adalah alat intip utama saat debugging: ia menunjukkan nilai DAN tipenya, misalnya int(22) atau string(2) \"22\" — dua hal yang terlihat sama tapi beda."},{"type":"tebak","prompt":"Perbedaan warning dan fatal error adalah…","options":["Warning: program lanjut. Fatal: program berhenti","Keduanya sama","Warning lebih parah dari fatal","Fatal hanya soal warna teks"],"answer":0,"explain":"Warning itu peringatan — program tetap jalan tapi ada yang tidak beres. Fatal error menghentikan program di tempat. Parse error termasuk yang menghentikan total."},{"type":"perbaiki","prompt":"Kode ini error. Perbaikan yang benar adalah…","code":"echo \"Halo;","options":["echo \"Halo\";","echo \"Halo\"","echo Halo;","\"echo\" Halo;"],"answer":0,"explain":"Petik pembukanya tidak pernah ditutup, jadi PHP membaca sampai akhir file mencari petik penutup. Tambahkan petik dan titik koma."},{"type":"tebak","prompt":"Pesan 'Undefined variable $x' artinya…","code":"echo $x;","options":["Variabel $x dipakai sebelum pernah dibuat","Komputernya rusak","$x isinya terlalu besar","Harus pakai huruf besar"],"answer":0,"explain":"Variabel harus diisi dulu sebelum dipakai. Biasanya penyebabnya lupa membuat variabelnya, atau salah ketik namanya."},{"type":"tebak","prompt":"Cara membaca pesan error yang benar adalah…","code":"Warning: Undefined array key 5\nin latihan.php on line 12","options":["Perhatikan jenis error dan nomor barisnya, lalu periksa baris itu","Abaikan saja, semua error sama","Hapus file-nya","Restart komputer dulu"],"answer":0,"explain":"Pesan error itu petunjuk, bukan vonis. Di contoh ini: jenisnya warning, masalahnya kunci array nomor 5 tidak ada, tempatnya baris 12. Tinggal periksa baris itu."},{"type":"tebak","prompt":"Hasil menjalankan kode ini adalah…","code":"$arr = [\"a\", \"b\"];\necho $arr[5];","options":["Warning: Undefined array key 5, tampil kosong","Tampil b","Tampil a","Program terhapus"],"answer":0,"explain":"Array-nya cuma punya index 0 dan 1. Meminta index 5 menghasilkan warning dan nilai kosong (null). Cek dulu dengan isset atau count sebelum mengambil index."},{"type":"tebak","prompt":"Titik koma yang hilang di akhir baris menghasilkan error jenis…","code":"$nama = \"Dimas\"\necho $nama;","options":["Parse error","Warning biasa","Tidak ada error","Error database"],"answer":0,"explain":"PHP tidak bisa memisahkan perintah pertama dan kedua, jadi kodenya gagal dibaca: parse error, dan program tidak jalan sama sekali."},{"type":"tebak","prompt":"Langkah PERTAMA saat program error adalah…","options":["Baca pesan error-nya sampai paham baris dan jenisnya","Tulis ulang semua dari awal","Tanya AI tanpa membaca error","Hapus bagian yang error"],"answer":0,"explain":"Pesan error hampir selalu menyebut masalah dan tempatnya. Membacanya dulu menghemat banyak waktu dibanding menebak-nebak atau menulis ulang."},{"type":"tebak","prompt":"Hasil var_dump ini menunjukkan…","code":"var_dump(\"22\");","options":["string(2) \"22\" — teks berisi dua karakter","integer 22","boolean true","array"],"answer":0,"explain":"\"22\" pakai petik, jadi tipenya string dengan panjang 2 karakter. var_dump membuat perbedaan seperti ini kelihatan jelas — itulah gunanya saat debugging."},{"type":"perbaiki","prompt":"Kode ini error. Perbaikan yang benar adalah…","code":"if ($a > 1 {\n    echo \"Besar\";\n}","options":["Tambahkan ) penutup syarat: if ($a > 1) {","Hapus kurung kurawal","Ganti if menjadi echo","Tambahkan titik koma setelah 1"],"answer":0,"explain":"Kurung syaratnya dibuka tapi tidak ditutup. Setiap kurung buka wajib punya pasangan tutupnya — ini penyebab parse error paling umum."},{"type":"tebak","prompt":"Saat belajar, menampilkan pesan error di layar itu…","options":["Membantu, karena error adalah petunjuk belajar","Harus selalu disembunyikan","Tanda programnya jelek","Membuat komputer lambat"],"answer":0,"explain":"Di tahap belajar dan development, error yang terlihat justru guru terbaik: ia menunjukkan persis apa yang salah. Di web publik nanti beda cerita — di sana error disembunyikan dari pengunjung demi keamanan."}]},{"id":12,"title":"Jembatan ke Laravel","subtitle":"PHP yang sama, ditata framework","intro":["Laravel adalah framework PHP: kumpulan alat dan aturan main supaya aplikasi besar tetap rapi. Kabar baiknya, tidak ada logika baru — variabel, if, loop, function, array, dan OOP yang sudah kamu pelajari dipakai semua di sini.","Alurnya bernama MVC: Route menerima alamat URL, Controller mengatur logika dan mengambil data lewat Model (Eloquent), lalu Blade (View) menampilkannya sebagai HTML. Struktur tabel dibuat dengan Migration. Ini persis pola aplikasi yang sudah kamu kenal, hanya ditata framework.","Empat hal yang akan kamu temui setelah bab ini: (1) Migration — resep struktur tabel sebagai kode, dijalankan dengan php artisan migrate. (2) Validasi — memeriksa kiriman form di controller, misalnya $request->validate(['nama' => 'required']), supaya data kosong tidak masuk database. (3) Layout Blade — satu kerangka halaman (@extends, @yield, @section) supaya menu dan header tidak ditulis ulang di tiap halaman. (4) Relasi Eloquent — misalnya satu Anggota punya banyak Transaksi, ditulis hasMany di model, lalu dibaca $anggota->transaksi tanpa menulis JOIN manual.","Login (autentikasi) di Laravel biasanya memakai paket bawaan seperti Laravel Breeze: halaman daftar, masuk, dan keluar dibuatkan untukmu, password disimpan ter-hash. Urutan belajar yang aman: kuasai dulu Route, Controller, Blade, Migration, Eloquent CRUD, baru validasi, layout, relasi, dan terakhir autentikasi. Roadmap Kas Kelas di halaman utama adalah latihan persis untuk urutan itu."],"example":"// routes/web.php\nRoute::get('/anggota', [AnggotaController::class, 'index']);\n\n// AnggotaController.php\npublic function index() {\n    $anggota = Anggota::all();\n    return view('anggota', compact('anggota'));\n}\n\n{{-- anggota.blade.php --}}\n@foreach ($anggota as $a)\n    \u003cp>{{ $a->nama }}\u003c/p>\n@endforeach","exampleNote":"Perhatikan: $anggota itu variabel, Anggota::all() itu OOP, @foreach itu loop. Semuanya sudah kamu kenal — cuma tempatnya baru.","simTitle":"Satu request berjalan dari URL sampai layar","sim":[{"code":"// Browser membuka alamat /anggota","vars":{},"output":"","note":"Pengunjung meminta halaman daftar anggota. Request masuk ke Laravel."},{"code":"Route::get('/anggota', [AnggotaController::class, 'index']);","vars":{},"output":"","note":"Route mencocokkan alamat: /anggota diserahkan ke method index milik AnggotaController."},{"code":"$anggota = Anggota::all();","vars":{"$anggota":"semua baris tabel anggotas"},"output":"","note":"Controller mengambil data lewat Model. Anggota::all() adalah Eloquent — pengganti SELECT * FROM yang ditulis gaya OOP."},{"code":"return view('anggota', compact('anggota'));","vars":{"$anggota":"semua baris tabel anggotas"},"output":"","note":"Data dikirim ke file Blade bernama anggota. compact() mengemas variabel supaya bisa dipakai di tampilan."},{"code":"@foreach ($anggota as $a) \u003cp>{{ $a->nama }}\u003c/p> @endforeach","vars":{"$anggota":"semua baris tabel anggotas"},"output":"Daftar nama anggota tampil sebagai HTML","note":"Blade mengulang data dengan @foreach — loop yang sama seperti Bab 5 — dan {{ }} menampilkan nilai seperti echo. Halaman selesai."}],"questions":[{"type":"tebak","prompt":"Di Laravel, Route gunanya adalah…","code":"Route::get('/anggota', [AnggotaController::class, 'index']);","options":["Mengarahkan alamat URL ke controller yang mengurusnya","Membuat tabel database","Menggambar tampilan","Menyimpan password"],"answer":0,"explain":"Route adalah papan penunjuk jalan: alamat /anggota diserahkan ke method index di AnggotaController. Semua file route web ada di routes/web.php."},{"type":"tebak","prompt":"Tugas Controller adalah…","options":["Mengatur logika: menerima request, mengambil data, mengirim ke tampilan","Hanya menggambar HTML","Menyimpan file gambar","Menggantikan database"],"answer":0,"explain":"Controller adalah pengatur di tengah: ia memakai function, if, dan variabel — logika PHP biasa — lalu memutuskan data apa yang dikirim ke View."},{"type":"tebak","prompt":"Blade adalah…","options":["Mesin template Laravel untuk menulis HTML yang bisa memakai data PHP","Nama database Laravel","Perintah untuk menghapus data","Bahasa pemrograman baru"],"answer":0,"explain":"Blade adalah View di MVC: file .blade.php berisi HTML yang disisipi perintah seperti {{ }} untuk menampilkan nilai dan @foreach untuk mengulang data."},{"type":"isi","prompt":"Lengkapi cara menampilkan nama di Blade:","code":"\u003cp>{{ ___ }}\u003c/p>","options":["$nama","echo $nama","$_POST","nama"],"answer":0,"explain":"Di Blade, {{ $nama }} adalah echo versi Laravel — hasilnya otomatis diamankan dari XSS. Variabelnya tetap variabel PHP biasa."},{"type":"tebak","prompt":"Model Eloquent bernama Anggota membaca tabel bernama…","code":"Anggota::all();","options":["anggotas","anggota","Anggota","tb_anggota"],"answer":0,"explain":"Konvensi Laravel: nama tabel adalah nama model dibuat jamak dalam bahasa Inggris dan huruf kecil. Anggota menjadi anggotas. Selama mengikuti konvensi, tidak perlu konfigurasi tambahan."},{"type":"tebak","prompt":"Migration gunanya adalah…","options":["Membuat dan mengubah struktur tabel database lewat kode","Memindahkan server","Mengirim email","Menghapus semua data"],"answer":0,"explain":"Migration adalah resep struktur database yang disimpan sebagai kode: buat tabel, tambah kolom, dan sebagainya. Bisa dijalankan ulang di komputer mana pun dan tercatat riwayatnya."},{"type":"tebak","prompt":"Perintah terminal untuk membuat controller baru adalah…","options":["php artisan make:controller AnggotaController","laravel new controller","php make controller","artisan controller Anggota"],"answer":0,"explain":"artisan adalah alat perintah Laravel. make:controller membuatkan file controller dengan kerangka yang benar, tinggal diisi logikanya."},{"type":"perbaiki","prompt":"Route ini belum benar. Perbaikan yang benar adalah…","code":"Route::get('/anggota', 'index');","options":["Route::get('/anggota', [AnggotaController::class, 'index']);","Route::get('/anggota');","get Route('/anggota', 'index');","Route('/anggota', index);"],"answer":0,"explain":"Route harus tahu controller DAN method-nya, ditulis sebagai array [NamaController::class, 'namaMethod']. 'index' sendirian tidak menunjuk ke mana-mana."},{"type":"tebak","prompt":"@foreach di Blade dipakai untuk…","code":"@foreach ($anggota as $a)\n    \u003cp>{{ $a->nama }}\u003c/p>\n@endforeach","options":["Mengulang data menjadi banyak baris tampilan","Menghapus data","Membuat form","Menghubungkan database"],"answer":0,"explain":"Ini loop foreach dari Bab 5 dan 6, hanya ditulis dengan gaya Blade. Tiap anggota menjadi satu paragraf — atau satu baris tabel kalau dibungkus \u003ctr>."},{"type":"tebak","prompt":"Dalam pola MVC, huruf V (View) bertugas…","options":["Menampilkan data sebagai halaman yang dilihat pengguna","Menyimpan data permanen","Mengatur alamat URL","Memeriksa password"],"answer":0,"explain":"MVC membagi tugas: Model mengurus data, View mengurus tampilan, Controller mengurus logika di tengah. Di Laravel, View-nya adalah Blade."},{"type":"tebak","prompt":"Perintah Eloquent ini melakukan operasi CRUD apa?","code":"Anggota::create(['nama' => 'Putri']);","options":["Create — menambah baris baru (INSERT)","Read — membaca data","Update — mengubah data","Delete — menghapus data"],"answer":0,"explain":"create() menambah baris baru ke tabel, setara INSERT. Perhatikan datanya ditulis sebagai array asosiatif — persis Bab 6."},{"type":"tebak","prompt":"File route untuk halaman web disimpan di…","options":["routes/web.php","app/web.php","resources/route.php","public/routes.php"],"answer":0,"explain":"routes/web.php adalah tempat semua alamat halaman web didaftarkan. Ada juga routes/api.php khusus untuk API."}]}],"CHEAT_SHEET":[{"label":"Variabel","code":"$nama = \"Dimas\";\n$umur = 22;","note":"Teks pakai petik, angka tidak. Selalu awali dengan $."},{"label":"Menampilkan","code":"echo \"Halo, \" . $nama;\necho \"Halo, $nama\";","note":"Titik (.) menyambung teks. Di petik ganda, variabel ikut dibaca."},{"label":"Membandingkan","code":"==  nilai sama\n=== nilai + tipe sama\n!=  tidak sama\n>=  minimal","note":"Untuk syarat if, pakai == atau ===. = itu mengisi, bukan membandingkan."},{"label":"If / Else","code":"if ($nilai >= 70) {\n    echo \"Lulus\";\n} else {\n    echo \"Remedial\";\n}","note":"Syarat di dalam kurung. else jalan kalau syaratnya salah."},{"label":"Loop for","code":"for ($i = 1; $i \u003c= 3; $i++) {\n    echo $i;\n}","note":"Mulai, syarat berhenti, perubahan. $i++ jangan sampai lupa."},{"label":"Loop foreach","code":"foreach ($anggota as $a) {\n    echo $a;\n}","note":"Khusus array: mengambil isi satu per satu."},{"label":"Array","code":"$a = [\"Karina\", \"Sabrina\"];\necho $a[0]; // Karina\n$a[] = \"Tania\";","note":"Index mulai dari 0. [] kosong menambah di akhir."},{"label":"Function","code":"function tambah($a, $b) {\n    return $a + $b;\n}\necho tambah(3, 4); // 7","note":"return mengembalikan hasil. Tanpa return, hasilnya kosong."},{"label":"Form POST","code":"$nama = $_POST['nama'];","note":"Kunci harus sama dengan atribut name di form."},{"label":"Database aman","code":"$stmt = $pdo->prepare(\n  \"INSERT INTO anggota (nama) VALUES (?)\"\n);\n$stmt->execute([$nama]);","note":"Selalu prepare + tanda ?. Jangan sambung data pengguna langsung ke query."},{"label":"Class & objek","code":"$a = new Anggota();\n$a->nama = \"Karina\";","note":"new membuat objek, -> mengambil isi objek."},{"label":"Route Laravel","code":"Route::get('/anggota',\n  [AnggotaController::class, 'index']);","note":"Alamat URL diarahkan ke controller + method."},{"label":"Loop while","code":"$i = 1;\nwhile ($i \u003c= 3) {\n    echo $i;\n    $i++;\n}","note":"Ulangi selama syarat benar. Perubahan ($i++) wajib ada, kalau tidak loop tidak berhenti."},{"label":"Switch","code":"switch ($hari) {\n    case \"Senin\":\n        echo \"Upacara\";\n        break;\n    default:\n        echo \"Biasa\";\n}","note":"Pilihan banyak dari satu nilai. break menghentikan, default untuk sisanya."},{"label":"Fungsi string","code":"strlen($nama);        // jumlah huruf\nstrtoupper($nama);    // HURUF BESAR\nstrtolower($nama);    // huruf kecil\nucfirst($nama);       // Huruf pertama besar","note":"Fungsi bawaan PHP: tinggal panggil, hasil kembali sebagai nilai."},{"label":"Fungsi array","code":"count($a);            // jumlah isi\nimplode(\", \", $a);    // gabung jadi teks\nin_array(\"Karina\", $a); // ada atau tidak","note":"count untuk jumlah, implode menyambung isi array jadi satu teks."},{"label":"Session (login)","code":"session_start();\n$_SESSION['nama'] = $nama;\necho $_SESSION['nama'];","note":"Session mengingat siapa yang login di halaman berikutnya. session_start() selalu di paling atas."},{"label":"Try / catch","code":"try {\n    // kode yang mungkin error\n} catch (Exception $e) {\n    echo \"Ada masalah\";\n}","note":"Menangkap error supaya program tidak berhenti total dan pengguna dapat pesan yang jelas."},{"label":"Include / require","code":"require \"koneksi.php\";\ninclude \"menu.php\";","note":"Memasukkan file lain. require berhenti kalau file tidak ada; include hanya memberi peringatan."}],"ROADMAP":[{"title":"1. Buat tabel kas","detail":"Tabel transaksi dengan kolom id, keterangan, jenis (masuk/keluar), jumlah, tanggal. Di Laravel dibuat lewat migration, di PHP biasa lewat SQL.","code":"CREATE TABLE transaksi (\n  id INTEGER PRIMARY KEY,\n  keterangan TEXT,\n  jenis TEXT,\n  jumlah INTEGER,\n  tanggal TEXT\n);"},{"title":"2. Form tambah transaksi","detail":"Form HTML dengan method POST: input keterangan, jenis, jumlah. Ingat: setiap input wajib punya atribut name.","code":"\u003cform method=\"post\" action=\"simpan.php\">\n  \u003cinput name=\"keterangan\">\n  \u003cselect name=\"jenis\">\n    \u003coption value=\"masuk\">Masuk\u003c/option>\n    \u003coption value=\"keluar\">Keluar\u003c/option>\n  \u003c/select>\n  \u003cinput name=\"jumlah\" type=\"number\">\n  \u003cbutton>Simpan\u003c/button>\n\u003c/form>"},{"title":"3. Simpan dengan aman","detail":"Ambil kiriman dengan $_POST, periksa tidak kosong, lalu simpan dengan prepare dan tanda ? (atau Eloquent create di Laravel).","code":"$keterangan = $_POST['keterangan'];\n$jumlah = (int) $_POST['jumlah'];\nif ($keterangan === '' || $jumlah \u003c= 0) {\n    echo 'Isi dulu dengan benar';\n    exit;\n}\n$stmt = $pdo->prepare(\n  'INSERT INTO transaksi (keterangan, jenis, jumlah) VALUES (?, ?, ?)'\n);\n$stmt->execute([$keterangan, $_POST['jenis'], $jumlah]);"},{"title":"4. Tabel daftar + total saldo","detail":"SELECT semua transaksi, tampilkan dengan foreach jadi baris tabel, dan jumlahkan kolom jumlah dengan pola $total += seperti Bab 5 dan 6.","code":"$saldo = 0;\nforeach ($rows as $r) {\n    echo $r['keterangan'] . ': ' . $r['jumlah'];\n    if ($r['jenis'] === 'masuk') {\n        $saldo += $r['jumlah'];\n    } else {\n        $saldo -= $r['jumlah'];\n    }\n}\necho 'Saldo: ' . $saldo;"},{"title":"5. Edit & hapus","detail":"Tautan edit membawa id lewat GET (detail.php?id=...), form edit memakai UPDATE ... WHERE id = ?, hapus memakai DELETE dengan WHERE yang sama.","code":"$id = (int) $_GET['id'];\n$stmt = $pdo->prepare(\n  'UPDATE transaksi SET jumlah = ? WHERE id = ?'\n);\n$stmt->execute([$jumlahBaru, $id]);"},{"title":"6. Jelaskan tanpa contekan","detail":"Ujian sebenarnya: ceritakan alur satu transaksi dari form sampai tersimpan dan tampil lagi, dengan kata-katamu sendiri. Kalau bisa menjelaskan, berarti sudah paham — bukan sekadar hafal."}],"BAB_NOL":{"title":"Bab 0: Menjalankan PHP Sungguhan","steps":[{"title":"1. Pasang Laragon atau XAMPP","detail":"Di Windows, pasang Laragon (ringan, disarankan) atau XAMPP. Keduanya berisi PHP, server Apache, dan MySQL dalam satu paket. Setelah terpasang, klik tombol Start supaya servernya menyala."},{"title":"2. Buat file .php pertamamu","detail":"Di Laragon, folder web ada di C:\\laragon\\www. Buat folder belajar, lalu buat file index.php di dalamnya dengan editor seperti VS Code. Semua kode PHP ditulis di antara \u003c?php dan ?>.","code":"\u003c?php\n$nama = \"Dimas\";\necho \"Halo, \" . $nama;\n?>"},{"title":"3. Buka lewat localhost","detail":"Buka browser dan ketik http://localhost/belajar. Kalau tampil Halo, Dimas, PHP-mu sudah jalan sungguhan. File .php tidak dibuka dengan klik dua kali — selalu lewat localhost, karena PHP harus dijalankan server dulu baru hasilnya dikirim ke browser."},{"title":"4. Cara kerja sehari-hari","detail":"Ubah kode, simpan (Ctrl+S), refresh browser. Kalau muncul pesan error, baca baris yang disebut — itu keterampilan Bab 11. Untuk database, buka phpMyAdmin dari menu Laragon/XAMPP, buat database, lalu hubungkan dengan PDO seperti Bab 9."},{"title":"5. Tanpa pasang apa pun","detail":"Kalau belum bisa memasang, editor kode di Bab 1, 5, dan 9 di web ini menjalankan subset PHP langsung di browser untuk latihan menulis. Untuk proyek Kas Kelas dan Laravel, tetap perlu Laragon/XAMPP di komputer."}]},"TYPE_LABEL":{"tebak":"Tebak Hasil","isi":"Isi Kode","perbaiki":"Perbaiki Kode"},"CODE_CHALLENGES":[{"id":"kode-1a","chapter":1,"title":"Sapa dengan variabel","task":"Buat variabel $nama berisi teks Dimas dan $umur berisi 22, lalu tampilkan persis: Halo, Dimas","starter":"// Tulis kodemu di sini\n","expected":"Halo, Dimas","hint":"Teks pakai petik: $nama = \"Dimas\"; lalu echo \"Halo, \" . $nama;","xp":20},{"id":"kode-1b","chapter":1,"title":"Hitung total harga","task":"Harga satu buku 15000 dan dibeli 3. Hitung totalnya ke variabel $total, lalu tampilkan totalnya saja.","starter":"$harga = 15000;\n$jumlah = 3;\n// Hitung $total lalu echo\n","expected":"45000","hint":"$total = $harga * $jumlah; lalu echo $total;","xp":20},{"id":"kode-5a","chapter":5,"title":"Loop 1 sampai 5","task":"Pakai loop for untuk menampilkan angka 1 sampai 5, tiap angka di baris baru.","starter":"// for ($i = 1; ...; $i++) { ... }\n","expected":"1\n2\n3\n4\n5","hint":"Di dalam loop: echo $i . \"\\n\"; — \\n membuat baris baru.","xp":20},{"id":"kode-5b","chapter":5,"title":"Jumlah 1 sampai 10","task":"Pakai loop untuk menjumlahkan angka 1 sampai 10 ke $total, lalu tampilkan totalnya.","starter":"$total = 0;\n// Loop dan tambahkan ke $total\n// Terakhir echo $total;\n","expected":"55","hint":"Di dalam loop: $total += $i; Pola penampung ini dipakai terus di aplikasi kas.","xp":20},{"id":"kode-9a","chapter":9,"title":"Baca baris data","task":"Data di bawah meniru baris tabel database. Pakai foreach untuk menampilkan tiap nama di baris baru.","starter":"$rows = [\n    [\"nama\" => \"Karina\"],\n    [\"nama\" => \"Sabrina\"],\n    [\"nama\" => \"Tania\"],\n];\n// foreach ($rows as $r) { ... }\n","expected":"Karina\nSabrina\nTania","hint":"Di dalam foreach: echo $r[\"nama\"] . \"\\n\";","xp":20},{"id":"kode-9b","chapter":9,"title":"Saldo kas kelas","task":"Hitung saldo akhir: transaksi masuk menambah, keluar mengurangi. Tampilkan saldonya saja.","starter":"$transaksi = [\n    [\"jenis\" => \"masuk\", \"jumlah\" => 50000],\n    [\"jenis\" => \"keluar\", \"jumlah\" => 20000],\n    [\"jenis\" => \"masuk\", \"jumlah\" => 10000],\n];\n$saldo = 0;\n// foreach + if untuk mengubah $saldo\n// Terakhir echo $saldo;\n","expected":"40000","hint":"if ($t[\"jenis\"] === \"masuk\") { $saldo += $t[\"jumlah\"]; } else { $saldo -= $t[\"jumlah\"]; }","xp":20}]};
+const CHAPTERS = DATA.CHAPTERS, CHEAT_SHEET = DATA.CHEAT_SHEET, ROADMAP = DATA.ROADMAP,
+      BAB_NOL = DATA.BAB_NOL, TYPE_LABEL = DATA.TYPE_LABEL, CODE_CHALLENGES = DATA.CODE_CHALLENGES;
+const TOTAL_QUESTIONS = CHAPTERS.reduce(function(s,c){return s+c.questions.length;},0);
+
+/* RPC helper, mengikuti pola petanque: POST mentah ke /rest/v1/rpc/<fn>
+   dengan header apikey + Authorization. Tidak ada akses tabel langsung
+   dari klien. Nama RPC mencerminkan 12 aksi server (actions.ts);
+   argumen memakai awalan p_ seperti pola petanque. */
+async function rpc(fn, body){
+  if(!SUPABASE_CONFIGURED){
+    const e = new Error("Penyimpanan belum disiapkan. Mode tamu tetap bisa dipakai: semua bab, simulator, soal, dan latihan kode terbuka, tapi XP dan jawaban tidak disimpan.");
+    e.code = "BELUM_DIKONFIGURASI"; throw e;
+  }
+  let r;
+  try{
+    r = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + fn, {method:"POST",
+      headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json"},
+      body:JSON.stringify(body || {})});
+  }catch(err){
+    const e = new Error("Tidak bisa terhubung ke server. Periksa koneksi, lalu coba lagi.");
+    e.code="JARINGAN"; throw e;
+  }
+  if(!r.ok){
+    let detail="";
+    try{const j=await r.json(); detail=j.message||j.error||j.hint||"";}catch(e){}
+    const e = new Error(detail || ("Fitur penyimpanan belum aktif di server (rpc "+fn+" "+r.status+")."));
+    e.code = (r.status===404) ? "RPC_BELUM_ADA" : "RPC_GAGAL"; e.detail=detail; throw e;
+  }
+  const t = await r.text();
+  return t ? JSON.parse(t) : null;
+}
+function rpcBelumAda(e){return e && (e.code==="RPC_BELUM_ADA" || / 404/.test(String(e.message||"")));}
+function pesanRpc(e){
+  if(!e) return "";
+  if(e.code==="BELUM_DIKONFIGURASI") return e.message;
+  if(rpcBelumAda(e)) return "Fitur penyimpanan belum aktif di server. Kamu tetap bisa belajar sebagai tamu.";
+  return e.message || "Ada masalah, coba lagi ya.";
+}
+
+/* Normalisasi jawaban RPC: terima camelCase maupun snake_case, dan
+   bentuk objek maupun array (setof). */
+function normProfile(p){
+  return {id:Number(p.id ?? p.profile_id), name:String(p.name ?? ""),
+    claimed: p.claimed !== undefined ? !!p.claimed : (p.pin_hash !== null && p.pin_hash !== undefined),
+    hasRecoveryCode: p.hasRecoveryCode !== undefined ? !!p.hasRecoveryCode : (p.recovery_hash !== null && p.recovery_hash !== undefined),
+    xp:Number(p.xp || 0)};
+}
+function normProgress(r){
+  const a = Array.isArray(r) ? r[0] : r;
+  const answers = (a.answers || []).map(function(x){return {
+    questionId:String(x.questionId ?? x.question_id),
+    chapter:Number(x.chapter || 0),
+    correct:(x.correct===true || x.correct===1),
+    attempts:Number(x.attempts || 1),
+    answeredAt:String(x.answeredAt ?? x.answered_at ?? "")};});
+  return {profileName:String(a.profileName ?? a.profile_name ?? ""),
+    hasRecoveryCode:!!(a.hasRecoveryCode ?? a.has_recovery_code),
+    xp:Number(a.xp || 0), lastChapter:Number(a.lastChapter ?? a.last_chapter ?? 1), answers:answers};
+}
+function normProfiles(r){
+  const arr = Array.isArray(r) ? r : (r && Array.isArray(r.profiles) ? r.profiles : []);
+  return arr.map(normProfile);
+}
+function normAccount(r){
+  const a = Array.isArray(r) ? r[0] : r;
+  return {profileId:Number(a.profileId ?? a.profile_id), name:String(a.name ?? ""),
+    recoveryCode:String(a.recoveryCode ?? a.recovery_code ?? "")};
+}
+function normAnswer(r){
+  const a = Array.isArray(r) ? r[0] : r;
+  return {correct:!!(a.correct), xp:Number(a.xp || 0), xpGained:Number((a.xpGained ?? a.xp_gained) || 0),
+    alreadyAnswered:!!(a.alreadyAnswered ?? a.already_answered)};
+}
+function normChallenge(r){
+  const a = Array.isArray(r) ? r[0] : r;
+  return {xp:Number(a.xp || 0), xpGained:Number((a.xpGained ?? a.xp_gained) || 0)};
+}
+
+/* --- logika yang diport dari chapters.ts --- */
+function levelForXp(xp){let level=1,threshold=0,span=150;while(xp>=threshold+span){threshold+=span;level+=1;span=150*level;}return{level:level,into:xp-threshold,span:span};}
+function starsFor(correct,total){if(total===0)return 0;const ratio=correct/total;if(ratio>=1)return 3;if(ratio>=0.7)return 2;if(ratio>=0.4)return 1;return 0;}
+function normalizeOutput(s){return s.split("\n").map(function(l){return l.trimEnd();}).join("\n").trim();}
+function questionId(chapter,index){return chapter+"-"+index;}
+
+function esc(s){
+  return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function starsHTML(n,size){
+  let out="";
+  for(let i=0;i<3;i++){
+    const filled = i<n;
+    out += '<svg width="'+(size||15)+'" height="'+(size||15)+'" viewBox="0 0 24 24" aria-hidden="true" fill="'+(filled?"var(--amber)":"none")+'" stroke="var(--amber)" stroke-width="2"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57l-5.9 3.1 1.13-6.57L2.45 9.44l6.6-.96L12 2.5z"/></svg>';
+  }
+  return '<span aria-label="'+n+' dari 3 bintang" style="display:inline-flex;gap:2px">'+out+'</span>';
+}
+function codeBlockHTML(code,label){
+  return '<div>'+(label?'<p class="label" style="margin-bottom:6px">'+esc(label)+'</p>':"")+'<pre class="codeblock"><code>'+esc(code)+'</code></pre></div>';
+}
+
+/* --- state --- */
+const SESSION_KEY="belajar-php-profil", GUEST_KEY="belajar-php-tamu";
+function loadSession(){
+  try{const raw=localStorage.getItem(SESSION_KEY); if(!raw) return null;
+    const p=JSON.parse(raw);
+    if(typeof p.profileId!=="number"||typeof p.pin!=="string") return null; return p;
+  }catch(e){return null;}
+}
+let session = loadSession();
+let guest = false;
+try{ guest = localStorage.getItem(GUEST_KEY)==="1"; }catch(e){}
+let isGuest = session===null && guest;
+
+let profiles=[], profilesState="idle", profilesError=""; /* idle|loading|ok|error */
+let progress=null, progressState="idle", progressError="";
+let openChapter=null;
+let showWrong=false, showBabNol=false, showCheat=false, showRoadmap=false;
+let confirmReset=false, confirmDelete=false;
+let issuedCode=null, codeCopied=false, confirmReplaceCode=false, showChangePin=false;
+let securityError="", securityMessage="";
+let gateMode="list", gateProfile=null, gateError="";
+let gateName="", gatePin="", gateRecovery="", gateNewPin="", gateConfirmPin="";
+let pending=null, pendingCopied=false;
+let simStepByChapter={};
+let picked={};           /* kunci kartu -> index pilihan */
+let challengeCode={}, challengeResult={}, challengeHint={};
+let changeCurrentPin="", changeNewPin="", changeConfirmPin="";
+
+function answersMap(){
+  const m=new Map();
+  (progress?progress.answers:[]).forEach(function(a){m.set(a.questionId,a.correct);});
+  return m;
+}
+function attemptsMap(){
+  const m=new Map();
+  (progress?progress.answers:[]).forEach(function(a){m.set(a.questionId,a.attempts);});
+  return m;
+}
+function chapterStats(){
+  const am=answersMap();
+  return CHAPTERS.map(function(c){
+    let correct=0,answered=0;
+    c.questions.forEach(function(q,i){const v=am.get(questionId(c.id,i)); if(v!==undefined)answered++; if(v===true)correct++;});
+    return {correct:correct,answered:answered,done:correct===c.questions.length};
+  });
+}
+function wrongQuestions(){
+  const am=answersMap(), list=[];
+  CHAPTERS.forEach(function(c){c.questions.forEach(function(q,i){
+    if(am.get(questionId(c.id,i))===false) list.push({chapter:c,index:i,question:q});});});
+  return list;
+}
+
+/* --- pemuatan data --- */
+async function loadProfiles(){
+  profilesState="loading"; profilesError=""; render();
+  try{
+    profiles = normProfiles(await rpc("bp_list_profiles",{}));
+    profilesState="ok";
+  }catch(e){ profilesState="error"; profilesError=pesanRpc(e); }
+  render();
+}
+async function loadProgress(){
+  if(!session){ progressState="idle"; return; }
+  progressState="loading"; progressError=""; render();
+  try{
+    progress = normProgress(await rpc("bp_get_progress",{p_profile_id:session.profileId,p_pin:session.pin}));
+    progressState="ok";
+  }catch(e){ progressState="error"; progressError=pesanRpc(e); }
+  render();
+}
+async function refreshProgress(){
+  if(!session) return;
+  try{ progress = normProgress(await rpc("bp_get_progress",{p_profile_id:session.profileId,p_pin:session.pin})); progressState="ok"; render(); }
+  catch(e){ /* biarkan tampilan terakhir; sumber memakai onError kosong untuk jawaban */ }
+}
+function setLastChapter(chapter){
+  if(!session) return;
+  rpc("bp_set_last_chapter",{p_profile_id:session.profileId,p_pin:session.pin,p_chapter:chapter}).catch(function(){});
+}
+
+/* --- aksi profil --- */
+function finishSession(s){
+  try{localStorage.setItem(SESSION_KEY,JSON.stringify(s));}catch(e){}
+  try{localStorage.removeItem(GUEST_KEY);}catch(e){}
+  guest=false; isGuest=false; session=s; progress=null; progressState="idle";
+  gateMode="list"; gateProfile=null; gateError=""; pending=null;
+  loadProgress();
+}
+function switchProfile(){
+  try{localStorage.removeItem(SESSION_KEY); localStorage.removeItem(GUEST_KEY);}catch(e){}
+  session=null; guest=false; isGuest=false; progress=null; progressState="idle";
+  openChapter=null; showWrong=false; issuedCode=null; gateMode="list"; gateProfile=null; gateError=""; pending=null;
+  loadProfiles(); render();
+}
+function enterGuest(){
+  try{localStorage.setItem(GUEST_KEY,"1");}catch(e){}
+  guest=true; isGuest=true; openChapter=null; render();
+  try{window.scrollTo({top:0});}catch(e){}
+}
+async function doLogin(profile){
+  if(gatePin.length!==4){gateError="PIN harus 4 angka."; render(); return;}
+  gateError=""; render();
+  try{
+    const r = normProgress(await rpc("bp_get_progress",{p_profile_id:profile.id,p_pin:gatePin}));
+    finishSession({profileId:profile.id,pin:gatePin,name:r.profileName});
+  }catch(e){ gateError=pesanRpc(e); render(); }
+}
+async function doCreate(){
+  if(!gateName.trim()){gateError="Nama belum diisi."; render(); return;}
+  if(gatePin.length!==4){gateError="PIN harus 4 angka."; render(); return;}
+  gateError=""; render();
+  try{
+    const r = normAccount(await rpc("bp_create_profile",{p_name:gateName.trim(),p_pin:gatePin}));
+    pending={session:{profileId:r.profileId,pin:gatePin,name:r.name},code:r.recoveryCode};
+  }catch(e){ gateError=pesanRpc(e); }
+  render();
+}
+async function doClaim(profile){
+  if(!gateName.trim()){gateError="Nama belum diisi."; render(); return;}
+  if(gatePin.length!==4){gateError="PIN harus 4 angka."; render(); return;}
+  gateError=""; render();
+  try{
+    const r = normAccount(await rpc("bp_claim_legacy_profile",{p_profile_id:profile.id,p_name:gateName.trim(),p_pin:gatePin}));
+    pending={session:{profileId:r.profileId,pin:gatePin,name:r.name},code:r.recoveryCode};
+  }catch(e){ gateError=pesanRpc(e); }
+  render();
+}
+async function doResetPin(profile){
+  if(gateRecovery.replace(/\D/g,"").length!==8){gateError="Kode pemulihan harus 8 angka."; render(); return;}
+  if(gateNewPin.length!==4){gateError="PIN baru harus 4 angka."; render(); return;}
+  if(gateNewPin!==gateConfirmPin){gateError="PIN baru dan ulangannya belum sama."; render(); return;}
+  gateError=""; render();
+  try{
+    const r = normAccount(await rpc("bp_reset_pin_with_recovery",{p_profile_id:profile.id,p_recovery_code:gateRecovery,p_new_pin:gateNewPin}));
+    pending={session:{profileId:r.profileId,pin:gateNewPin,name:r.name},code:r.recoveryCode};
+  }catch(e){ gateError=pesanRpc(e); }
+  render();
+}
+function openGate(mode,profile){
+  gateMode=mode; gateProfile=profile||null; gateError=""; gatePin=""; gateName=""; gateRecovery=""; gateNewPin=""; gateConfirmPin=""; pending=null;
+  render();
+}
+
+/* --- jawaban & latihan kode --- */
+async function submitAnswer(qid,pickedIndex){
+  if(!session) return;
+  try{
+    const r = normAnswer(await rpc("bp_answer_question",{p_profile_id:session.profileId,p_pin:session.pin,p_question_id:qid,p_picked_index:pickedIndex}));
+    const am=answersMap();
+    /* Perbarui peta jawaban lokal dari hasil server (benar/salah + percobaan). */
+    const cur=(progress?progress.answers:[]).slice();
+    const i=cur.findIndex(function(a){return a.questionId===qid;});
+    if(i>=0){cur[i].correct=r.correct; cur[i].attempts=(cur[i].attempts||1)+1;}
+    else{const parts=qid.split("-"); cur.push({questionId:qid,chapter:Number(parts[0])||0,correct:r.correct,attempts:1,answeredAt:""});}
+    if(progress){progress.answers=cur; progress.xp=r.xp;}
+    render();
+  }catch(e){ /* penjelasan lokal tetap tampil; XP tidak tersimpan bila server gagal */ }
+}
+async function submitChallenge(challengeId,chapter){
+  if(!session) return;
+  try{
+    const r = normChallenge(await rpc("bp_complete_challenge",{p_profile_id:session.profileId,p_pin:session.pin,p_challenge_id:challengeId}));
+    const qid="kode-"+challengeId;
+    const cur=(progress?progress.answers:[]).slice();
+    if(!cur.some(function(a){return a.questionId===qid;})){
+      cur.push({questionId:qid,chapter:chapter,correct:true,attempts:1,answeredAt:""});
+    }
+    if(progress){progress.answers=cur; progress.xp=r.xp;}
+    render();
+  }catch(e){}
+}
+
+/* --- potongan tampilan --- */
+function headerHTML(){
+  const xp = progress?progress.xp:0;
+  const lvl = levelForXp(xp);
+  const am=answersMap();
+  let correctTotal=0, answeredTotal=0;
+  am.forEach(function(v,k){ if(k.indexOf("kode-")!==0){answeredTotal++; if(v)correctTotal++;} });
+  const chDone = CODE_CHALLENGES.filter(function(c){return am.get("kode-"+c.id)===true;}).length;
+  const pct = Math.min(100,Math.round((lvl.into/lvl.span)*100));
+  let right="";
+  if(isGuest){
+    right='<p>Semua bab terbuka</p><p style="opacity:.8">XP &amp; jawaban tidak disimpan</p>';
+  }else{
+    right='<p>'+correctTotal+' dari '+TOTAL_QUESTIONS+' soal benar</p><p style="opacity:.8">'+answeredTotal+' dijawab · '+chDone+'/'+CODE_CHALLENGES.length+' latihan kode</p>';
+  }
+  let btn="";
+  if(session) btn='<button type="button" class="btn" data-action="ganti-profil" style="margin-top:12px;background:rgba(255,255,255,.2);border-color:transparent;color:#fff">Ganti Profil</button>';
+  else if(isGuest) btn='<button type="button" class="btn" data-action="ganti-profil" style="margin-top:12px;background:rgba(255,255,255,.2);border-color:transparent;color:#fff">Masuk / Buat Profil</button>';
+  return '<header class="hero"><div class="row" style="justify-content:space-between;align-items:flex-end">'
+    +'<div><p class="tiny bold" style="letter-spacing:.08em;opacity:.8">'+(isGuest?"MODE TAMU":"LEVEL "+lvl.level+(session?" · "+esc(progress?progress.profileName:session.name):""))+'</p>'
+    +'<p style="font-size:24px;font-weight:800;line-height:1.1;margin-top:2px">'+(isGuest?"Lihat-lihat dulu":esc(String(xp))+" XP")+'</p></div>'
+    +'<div class="small" style="text-align:right;font-weight:600;line-height:1.5">'+right+'</div></div>'
+    +'<div class="progressbar" role="progressbar" aria-label="Progress menuju level '+(lvl.level+1)+'" aria-valuenow="'+lvl.into+'" aria-valuemin="0" aria-valuemax="'+lvl.span+'"><div style="width:'+pct+'%"></div></div>'
+    +'<p class="tiny" style="margin-top:6px;opacity:.8">'+(isGuest?"Masuk dengan profil kalau mau XP dan jawabanmu tersimpan.":(lvl.span-lvl.into)+" XP lagi menuju Level "+(lvl.level+1))+'</p>'
+    +btn+'</header>';
+}
+function configBannerHTML(){
+  if(SUPABASE_CONFIGURED) return "";
+  return '<div class="banner mt4" role="status"><b>Penyimpanan belum disiapkan.</b> Supabase di aplikasi ini masih memakai placeholder, jadi profil dan XP belum bisa disimpan. Kamu tetap bisa belajar sebagai tamu: semua bab, simulator, soal, dan latihan kode terbuka.</div>';
+}
+function simulatorHTML(chapter){
+  const step = simStepByChapter[chapter.id]||0;
+  const cur = chapter.sim[step]; if(!cur) return "";
+  const last = chapter.sim.length-1;
+  const vars = Object.keys(cur.vars||{});
+  const varsHTML = vars.length===0
+    ? '<p class="small muted" style="margin-top:6px">Belum ada variabel.</p>'
+    : '<div class="row-wrap" style="margin-top:6px">'+vars.map(function(k){return '<span class="chip"><b>'+esc(k)+'</b><span aria-hidden="true">=</span><span>'+esc(cur.vars[k])+'</span></span>';}).join("")+'</div>';
+  return '<section aria-label="Simulator logika jalan" class="mt6"><h3>Mode Logika Jalan</h3>'
+    +'<p class="small muted" style="margin-top:2px">'+esc(chapter.simTitle)+'</p>'
+    +'<div class="card2 mt3" style="border-color:var(--accent)">'
+    +'<p class="tiny bold muted">Langkah '+(step+1)+' dari '+chapter.sim.length+'</p>'
+    +'<pre class="codeblock" style="margin-top:8px"><code>'+esc(cur.code)+'</code></pre>'
+    +'<div class="mt3"><p class="label">ISI VARIABEL</p>'+varsHTML+'</div>'
+    +'<div class="mt3"><p class="label">OUTPUT DI LAYAR</p><p class="font-code" style="margin-top:6px;min-height:24px;background:var(--surface-alt);border-radius:8px;padding:6px 10px;font-size:13px;white-space:pre-wrap">'+(cur.output===""?'<span class="muted">(masih kosong)</span>':esc(cur.output))+'</p></div>'
+    +'<p class="small" style="margin-top:12px;line-height:1.6">'+esc(cur.note)+'</p>'
+    +'<div class="row mt4"><button type="button" class="btn" data-action="sim-mundur" data-chapter="'+chapter.id+'" '+(step===0?"disabled":"")+'>← Mundur</button>'
+    +'<button type="button" class="btn btn-primary grow" data-action="sim-maju" data-chapter="'+chapter.id+'" '+(step===last?"disabled":"")+'>'+(step===last?"Selesai ✓":"Langkah Berikutnya →")+'</button>'
+    +'<button type="button" class="btn" data-action="sim-ulangi" data-chapter="'+chapter.id+'">Ulangi</button></div>'
+    +'</div></section>';
+}
+function questionCardHTML(chapter,index,question,cardKey,savedCorrect,attempts,onAnswerKind){
+  const pickedIdx = (cardKey in picked) ? picked[cardKey] : null;
+  const answered = pickedIdx!==null || savedCorrect!==undefined;
+  const correctIndex = question.answer;
+  const isCorrect = pickedIdx!==null ? (pickedIdx===correctIndex) : (savedCorrect===true);
+  let head = '<span class="pill">'+esc(TYPE_LABEL[question.type])+'</span>'
+    +'<span class="tiny muted">Soal '+(index+1)+' · Bab '+chapter+((attempts&&attempts>1)?" · dicoba "+attempts+"×":"")+'</span>';
+  if(savedCorrect!==undefined && pickedIdx===null){
+    head += '<span class="tiny bold" style="margin-left:auto;color:'+(savedCorrect?"var(--green)":"var(--red)")+'">'+(savedCorrect?"Sudah benar ✓":"Pernah dijawab")+'</span>';
+  }
+  let opts="";
+  question.options.forEach(function(opt,i){
+    const isPicked = pickedIdx===i;
+    const showCorrect = answered && i===correctIndex;
+    const showWrong = answered && isPicked && i!==correctIndex;
+    const cls = showCorrect?"opt opt-correct":(showWrong?"opt opt-wrong":(isPicked?"opt":"opt"));
+    const dis = (answered && pickedIdx!==null) ? "disabled" : "";
+    opts += '<button type="button" class="'+cls+'" data-action="jawab" data-card="'+esc(cardKey)+'" data-index="'+i+'" data-qid="'+esc(questionId(chapter,index))+'" '+dis+' aria-label="Pilihan jawaban '+(i+1)+': '+esc(opt)+'">'+esc(opt)+(showCorrect?" ✓":(showWrong?" ✗":""))+'</button>';
+  });
+  let fb="";
+  if(answered){
+    fb = '<div class="explain '+(isCorrect?"explain-ok":"explain-no")+'" role="status"><p class="bold">'
+      +(pickedIdx!==null ? (isCorrect?"Benar! 🎉":"Belum tepat.") : (savedCorrect?"Kamu sudah menjawab benar soal ini.":"Kamu pernah mencoba soal ini."))
+      +'</p><p style="margin-top:4px">'+esc(question.explain)+'</p>'
+      +((pickedIdx!==null && !isCorrect)?'<button type="button" class="btn" style="margin-top:8px" data-action="coba-lagi" data-card="'+esc(cardKey)+'" aria-label="Coba lagi soal '+(index+1)+'">Coba Lagi</button>':"")
+      +'</div>';
+  }
+  return '<article class="card"><div class="row-wrap">'+head+'</div>'
+    +'<p style="margin-top:10px;font-size:15px;font-weight:600;line-height:1.6">'+esc(question.prompt)+'</p>'
+    +(question.code?'<div class="mt2">'+codeBlockHTML(question.code)+'</div>':"")
+    +'<div class="space-y" style="margin-top:12px">'+opts+'</div>'+fb+'</article>';
+}
+function challengeCardHTML(challenge,guestMode,done){
+  const code = (challenge.id in challengeCode) ? challengeCode[challenge.id] : challenge.starter;
+  const res = challengeResult[challenge.id]||null;
+  const hint = !!challengeHint[challenge.id];
+  const rows = Math.min(12,Math.max(5,code.split("\n").length+1));
+  let resHTML="";
+  if(res){
+    const title = res.pass ? (guestMode?"Output benar! 🎉 (mode tamu: XP tidak disimpan)":(done?"Output benar! 🎉":"Output benar! +"+challenge.xp+" XP 🎉"))
+      : (res.error?"Kode belum bisa jalan.":"Output belum sama dengan tujuan.");
+    resHTML='<div class="explain '+(res.pass?"explain-ok":"explain-no")+'" role="status"><p class="bold">'+esc(title)+'</p>'
+      +(res.error?'<p style="margin-top:4px">'+esc(res.error)+'</p>':"")
+      +'<p class="label" style="margin-top:8px">OUTPUT KODEMU</p>'
+      +'<pre class="font-code" style="margin-top:4px;min-height:24px;background:var(--surface);border-radius:8px;padding:6px 10px;font-size:13px;white-space:pre-wrap">'+(res.output===""?"(kosong — belum ada echo yang tampil)":esc(res.output))+'</pre></div>';
+  }
+  return '<article class="card2" style="border-color:var(--accent)"><div class="row-wrap">'
+    +'<span class="pill pill-accent">'+(guestMode?"Tulis Kode":"Tulis Kode · "+challenge.xp+" XP")+'</span>'
+    +'<span style="font-size:15px;font-weight:800">'+esc(challenge.title)+'</span>'
+    +(done?'<span class="tiny bold" style="margin-left:auto;color:var(--green)">Selesai ✓</span>':"")
+    +'</div>'
+    +'<p class="small" style="margin-top:8px;line-height:1.6">'+esc(challenge.task)+'</p>'
+    +'<p class="label" style="margin-top:6px">OUTPUT YANG DITUJU</p>'
+    +'<pre class="font-code" style="margin-top:4px;background:var(--surface-alt);border-radius:8px;padding:6px 10px;font-size:13px;white-space:pre-wrap">'+esc(challenge.expected)+'</pre>'
+    +'<label class="block" style="display:block;margin-top:12px"><span class="label">KODE PHP KAMU</span>'
+    +'<textarea class="editor" style="margin-top:6px" rows="'+rows+'" data-challenge-editor="'+esc(challenge.id)+'" aria-label="Editor kode untuk latihan '+esc(challenge.title)+'" spellcheck="false" autocapitalize="off" autocorrect="off">'+esc(code)+'</textarea></label>'
+    +'<div class="row mt3"><button type="button" class="btn btn-primary grow" data-action="jalankan" data-challenge="'+esc(challenge.id)+'" aria-label="Jalankan kode latihan '+esc(challenge.title)+'">▶ Jalankan Kode</button>'
+    +'<button type="button" class="btn" data-action="petunjuk" data-challenge="'+esc(challenge.id)+'" aria-expanded="'+hint+'" aria-label="Lihat petunjuk latihan '+esc(challenge.title)+'">Petunjuk</button>'
+    +'<button type="button" class="btn" data-action="editor-ulangi" data-challenge="'+esc(challenge.id)+'" aria-label="Atur ulang kode latihan '+esc(challenge.title)+'">Ulangi</button></div>'
+    +(hint?'<p class="font-code" style="margin-top:12px;background:var(--surface-alt);border-radius:8px;padding:12px;font-size:13px;line-height:1.6">'+esc(challenge.hint)+'</p>':"")
+    +resHTML+'</article>';
+}
+function chapterNavHTML(chapterId){
+  const prev = CHAPTERS.filter(function(c){return c.id===chapterId-1;})[0];
+  const next = CHAPTERS.filter(function(c){return c.id===chapterId+1;})[0];
+  return '<nav aria-label="Navigasi antar bab" class="row">'
+    +'<button type="button" class="btn grow" data-action="buka-bab" data-bab="'+(prev?prev.id:"")+'" '+(prev?"":'disabled')+' aria-label="'+(prev?"Bab sebelumnya: "+esc(prev.title):"Tidak ada bab sebelumnya")+'">← '+(prev?"Bab "+prev.id:"Awal")+'</button>'
+    +'<button type="button" class="btn" data-action="peta-bab" aria-label="Kembali ke peta bab">Peta Bab</button>'
+    +'<button type="button" class="btn btn-primary grow" data-action="buka-bab" data-bab="'+(next?next.id:"")+'" '+(next?"":'disabled')+' aria-label="'+(next?"Bab berikutnya: "+esc(next.title):"Tidak ada bab berikutnya")+'">'+(next?"Bab "+next.id:"Tamat")+' →</button></nav>';
+}
+function chapterViewHTML(chapter){
+  const am=answersMap(), atm=attemptsMap();
+  let correctCount=0, answeredCount=0;
+  chapter.questions.forEach(function(q,i){const v=am.get(questionId(chapter.id,i)); if(v!==undefined)answeredCount++; if(v===true)correctCount++;});
+  const challenges = CODE_CHALLENGES.filter(function(c){return c.chapter===chapter.id;});
+  let out = chapterNavHTML(chapter.id)
+    +'<p class="tiny bold" style="margin-top:16px;letter-spacing:.08em;color:var(--accent-strong)">BAB '+chapter.id+' DARI 12</p>'
+    +'<h2 style="font-size:24px;margin-top:4px">'+esc(chapter.title)+'</h2>'
+    +'<p style="margin-top:4px;font-size:15px" class="muted">'+esc(chapter.subtitle)+'</p>'
+    +'<div class="row-wrap mt3">'+starsHTML(starsFor(correctCount,chapter.questions.length),18)
+    +(isGuest?'<span class="small bold">Mode tamu — jawaban dan XP tidak disimpan</span>'
+      :'<span class="small bold">'+correctCount+' dari '+chapter.questions.length+' soal benar</span><span class="small muted">('+answeredCount+' dijawab)</span>')
+    +'</div>'
+    +'<section aria-label="Penjelasan" class="space-y" style="margin-top:20px">'
+    +chapter.intro.map(function(p){return '<p style="font-size:15.5px;line-height:1.65">'+esc(p)+'</p>';}).join("")
+    +'</section>'
+    +'<section aria-label="Contoh kode" class="mt5">'+codeBlockHTML(chapter.example,"CONTOH KODE")
+    +'<p class="small muted" style="margin-top:8px;line-height:1.6">'+esc(chapter.exampleNote)+'</p></section>'
+    +simulatorHTML(chapter);
+  if(challenges.length){
+    out += '<section aria-label="Latihan menulis kode" class="mt6"><h3>Latihan Menulis Kode</h3>'
+      +'<p class="small muted" style="margin-top:2px;line-height:1.6">Tulis PHP sendiri lalu jalankan. Outputnya harus sama persis dengan tujuan. Ini subset PHP untuk latihan — PHP sungguhan dibahas di Bab 0.</p>'
+      +'<div class="space-y4 mt4">'+challenges.map(function(ch){
+          return challengeCardHTML(ch,isGuest,am.get("kode-"+ch.id)===true);}).join("")+'</div></section>';
+  }
+  out += '<section aria-label="Latihan soal" class="mt6"><h3>Latihan: '+chapter.questions.length+' Soal</h3>'
+    +'<p class="small muted" style="margin-top:2px">'+(isGuest?"Silakan coba jawab — di mode tamu jawabanmu tidak disimpan dan tidak dapat XP.":"Jawaban benar pertama dapat XP penuh. Salah? Baca penjelasannya lalu coba lagi — tetap dapat setengah XP.")+'</p>'
+    +'<div class="space-y4 mt4">'+chapter.questions.map(function(q,i){
+        return questionCardHTML(chapter.id,i,q,"q:"+questionId(chapter.id,i),am.get(questionId(chapter.id,i)),atm.get(questionId(chapter.id,i)),"chapter");}).join("")+'</div></section>'
+    +'<div class="mt6">'+chapterNavHTML(chapter.id)+'</div>';
+  return out;
+}
+function gateHTML(){
+  let inner="";
+  if(gateError) inner+='<p class="alert" role="alert" style="margin-top:12px">'+esc(gateError)+'</p>';
+  const pinField = function(valName,val,aria,ph,cls){
+    return '<label style="display:block"><span class="small bold">'+esc(aria.replace("PIN 4 angka","PIN 4 angka"))+'</span>'
+      +'<input class="field '+cls+'" style="margin-top:4px" aria-label="'+esc(aria)+'" value="'+esc(val)+'" data-gate-field="'+valName+'" inputmode="numeric" autocomplete="off" placeholder="'+esc(ph)+'"></label>';
+  };
+  if(pending){
+    inner += '<div class="card2 mt4" style="border-color:var(--amber)"><p style="font-size:15px;font-weight:800">Catat kode pemulihanmu</p>'
+      +'<p class="small muted" style="margin-top:4px;line-height:1.6">Kode ini hanya ditampilkan sekali. Kalau nanti lupa PIN, kode inilah yang dipakai untuk mengganti PIN tanpa kehilangan XP dan jawaban. Simpan di tempat aman dan jangan dibagikan ke orang lain.</p>'
+      +'<p class="font-code" aria-label="Kode pemulihan '+esc(pending.code)+'" style="margin-top:12px;background:var(--surface-alt);border-radius:8px;padding:12px;text-align:center;font-size:24px;font-weight:800;letter-spacing:.2em">'+esc(pending.code)+'</p>'
+      +'<div class="row mt3"><button type="button" class="btn" data-action="salin-kode">'+(pendingCopied?"Tersalin ✓":"Salin Kode")+'</button>'
+      +'<button type="button" class="btn btn-primary grow" data-action="sudah-catat">Sudah Kucatat, Masuk</button></div></div>';
+  } else if(gateMode==="list"){
+    let list="";
+    if(profilesState==="loading") list='<p class="small muted" style="padding:24px 0;text-align:center">Memuat profil…</p>';
+    else if(profilesState==="error") list='<div style="padding:24px 0;text-align:center"><p class="small muted">Daftar profil belum bisa dimuat.</p><p class="small muted" style="margin-top:4px">'+esc(profilesError)+'</p><button type="button" class="btn btn-primary" style="margin-top:12px" data-action="muat-profil">Coba Lagi</button></div>';
+    else list = profiles.map(function(p){
+      return '<button type="button" class="card2" style="width:100%;display:flex;gap:12px;align-items:center;text-align:left;'+(p.claimed?"":"border-color:var(--amber)")+'" data-action="pilih-profil" data-id="'+p.id+'" aria-label="'+(p.claimed?"Masuk sebagai "+esc(p.name)+", "+p.xp+" XP":"Lanjutkan progress lama ("+p.xp+" XP) dan buat profilnya")+'">'
+        +'<span class="avatar'+(p.claimed?"":" avatar-amber")+'">'+(p.claimed?esc(p.name.charAt(0).toUpperCase()):"↩")+'</span>'
+        +'<span class="grow" style="min-width:0"><span style="display:block;font-size:15px;font-weight:700;line-height:1.3">'+(p.claimed?esc(p.name):"Lanjutkan progress lama")+'</span>'
+        +'<span style="display:block;font-size:13px" class="muted">'+(p.claimed?esc(String(p.xp))+" XP tersimpan":esc(String(p.xp))+" XP dari sebelum ada profil — klaim jadi profilmu")+'</span></span><span aria-hidden="true">→</span></button>';
+    }).join("");
+    inner += '<div class="space-y" style="margin-top:16px">'+list
+      +'<button type="button" class="btn btn-primary btn-block" data-action="profil-baru" aria-label="Buat profil pembelajar baru" style="padding:12px">+ Profil Baru</button>'
+      +'<button type="button" class="btn btn-block" data-action="masuk-tamu" aria-label="Lihat dulu sebagai tamu tanpa profil" style="padding:12px;border-width:2px">Lihat Dulu sebagai Tamu</button>'
+      +'<p class="small muted" style="text-align:center;line-height:1.6">Mode tamu bisa membaca semua bab, mencoba simulator, soal, dan latihan kode — tapi XP dan jawaban tidak disimpan.</p></div>';
+  } else if(gateMode==="login" && gateProfile){
+    inner += '<form class="space-y" style="margin-top:16px" data-gate-form="login"><p style="font-size:15px;font-weight:700">Masuk sebagai '+esc(gateProfile.name)+'</p>'
+      +'<label style="display:block"><span class="small bold">PIN 4 angka</span><input class="field pin" style="margin-top:4px" aria-label="PIN 4 angka" value="'+esc(gatePin)+'" data-gate-field="pin" inputmode="numeric" autocomplete="off" placeholder="••••"></label>'
+      +'<button type="button" class="small bold" style="border:0;background:none;padding:0;color:var(--accent-strong);text-decoration:underline;min-height:0" data-action="lupa-pin" aria-label="Lupa PIN profil '+esc(gateProfile.name)+'">Lupa PIN?</button>'
+      +'<div class="row"><button type="button" class="btn" data-action="kembali-daftar" aria-label="Kembali ke daftar profil">← Daftar Profil</button>'
+      +'<button type="submit" class="btn btn-primary grow" aria-label="Masuk sebagai '+esc(gateProfile.name)+'">Masuk</button></div></form>';
+  } else if(gateMode==="forgot" && gateProfile){
+    if(gateProfile.hasRecoveryCode){
+      inner += '<form class="space-y" style="margin-top:16px" data-gate-form="forgot"><p style="font-size:15px;font-weight:700">Lupa PIN — '+esc(gateProfile.name)+'</p>'
+        +'<p class="small muted" style="line-height:1.6">Masukkan kode pemulihan yang kamu catat saat profil dibuat, lalu pilih PIN baru. XP dan jawabanmu tetap utuh, dan kamu akan diberi kode pemulihan baru.</p>'
+        +'<label style="display:block"><span class="small bold">Kode pemulihan 8 angka</span><input class="field recovery" style="margin-top:4px" aria-label="Kode pemulihan 8 angka" value="'+esc(gateRecovery)+'" data-gate-field="recovery" inputmode="numeric" autocomplete="off" placeholder="1234-5678"></label>'
+        +'<label style="display:block"><span class="small bold">PIN baru 4 angka</span><input class="field pin" style="margin-top:4px" aria-label="PIN baru 4 angka" value="'+esc(gateNewPin)+'" data-gate-field="newPin" inputmode="numeric" autocomplete="off" placeholder="••••"></label>'
+        +'<label style="display:block"><span class="small bold">Ulangi PIN baru</span><input class="field pin" style="margin-top:4px" aria-label="Ulangi PIN baru" value="'+esc(gateConfirmPin)+'" data-gate-field="confirmPin" inputmode="numeric" autocomplete="off" placeholder="••••"></label>'
+        +'<div class="row"><button type="button" class="btn" data-action="kembali-daftar" aria-label="Kembali ke daftar profil">← Daftar Profil</button>'
+        +'<button type="submit" class="btn btn-primary grow" aria-label="Ganti PIN dengan kode pemulihan">Ganti PIN &amp; Masuk</button></div></form>';
+    } else {
+      inner += '<div class="space-y" style="margin-top:16px"><p style="font-size:15px;font-weight:700">Lupa PIN — '+esc(gateProfile.name)+'</p>'
+        +'<p class="small muted" style="line-height:1.6">Profil ini dibuat sebelum ada kode pemulihan, jadi PIN-nya belum bisa diganti dari sini — itu disengaja supaya orang lain tidak bisa mengambil alih progressmu. Progress profil ini tetap tersimpan dan tidak dihapus.</p>'
+        +'<p class="small muted" style="line-height:1.6">Kalau kamu masih masuk ke profil ini di perangkat atau browser lain, buka di sana lalu buat kode pemulihannya di bagian “PIN &amp; Kode Pemulihan”. Untuk sekarang, kamu bisa melihat materi sebagai tamu atau membuat profil baru.</p>'
+        +'<button type="button" class="btn btn-block" data-action="masuk-tamu" aria-label="Lihat dulu sebagai tamu tanpa profil" style="padding:12px;border-width:2px">Lihat Dulu sebagai Tamu</button>'
+        +'<button type="button" class="btn" data-action="kembali-daftar" aria-label="Kembali ke daftar profil">← Daftar Profil</button></div>';
+    }
+  } else if(gateMode==="create" || gateMode==="claim"){
+    const isClaim = gateMode==="claim";
+    inner += '<form class="space-y" style="margin-top:16px" data-gate-form="'+gateMode+'"><p style="font-size:15px;font-weight:700">'+(isClaim?"Klaim progress lama ("+gateProfile.xp+" XP)":"Profil pembelajar baru")+'</p>'
+      +(isClaim?'<p class="small muted" style="line-height:1.6">XP dan jawaban lamamu tetap utuh, hanya diberi nama dan PIN supaya tidak tercampur dengan pembelajar lain.</p>':"")
+      +'<label style="display:block"><span class="small bold">Nama pembelajar</span><input class="field" style="margin-top:4px" aria-label="Nama pembelajar" value="'+esc(gateName)+'" data-gate-field="name" placeholder="Contoh: Dimas"></label>'
+      +'<label style="display:block"><span class="small bold">PIN 4 angka</span><input class="field pin" style="margin-top:4px" aria-label="PIN 4 angka" value="'+esc(gatePin)+'" data-gate-field="pin" inputmode="numeric" autocomplete="off" placeholder="••••"></label>'
+      +'<p class="small muted" style="line-height:1.6">Setelah ini kamu akan diberi kode pemulihan 8 angka. Catat kodenya — itu jalan masuk kalau suatu hari lupa PIN.</p>'
+      +'<div class="row"><button type="button" class="btn" data-action="kembali-daftar" aria-label="Kembali ke daftar profil">← Daftar Profil</button>'
+      +'<button type="submit" class="btn btn-primary grow" aria-label="'+(isClaim?"Klaim progress lama":"Buat profil baru")+'">'+(isClaim?"Klaim &amp; Masuk":"Buat &amp; Masuk")+'</button></div></form>';
+  }
+  return '<section aria-label="Pilih profil pembelajar" style="padding-top:8px"><h2 style="font-size:20px">Siapa yang belajar?</h2>'
+    +'<p class="small muted" style="margin-top:4px;line-height:1.6">Tiap pembelajar punya profil sendiri: XP, jawaban, dan bab terakhir tersimpan terpisah, jadi tidak saling menimpa. PIN 4 angka menjaga profilmu dari kepencet orang lain.</p>'
+    +inner+'</section>';
+}
+function mapHTML(){
+  const stats=chapterStats();
+  const lastChapterData = progress ? CHAPTERS.filter(function(c){return c.id===progress.lastChapter;})[0] : null;
+  const am=answersMap(), atm=attemptsMap();
+  let correctTotal=0, answeredTotal=0;
+  am.forEach(function(v,k){ if(k.indexOf("kode-")!==0){answeredTotal++; if(v)correctTotal++;} });
+  const wrong = wrongQuestions();
+  let out="";
+  if(lastChapterData && answeredTotal>0){
+    out += '<button type="button" class="btn btn-amber btn-block" style="text-align:left;padding:12px 16px;font-size:15px" data-action="buka-bab" data-bab="'+lastChapterData.id+'" aria-label="Lanjutkan Bab '+lastChapterData.id+': '+esc(lastChapterData.title)+'">▶ Lanjutkan Bab '+lastChapterData.id+': '+esc(lastChapterData.title)+'</button>';
+  }
+  if(wrong.length>0){
+    out += '<section aria-label="Ulangi soal yang salah" class="mt5"><button type="button" class="card2" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;border-color:var(--red)" data-action="toggle-salah" aria-expanded="'+showWrong+'" aria-label="'+(showWrong?"Tutup daftar soal yang salah":"Ulangi "+wrong.length+" soal yang masih salah")+'">'
+      +'<span><span style="display:block;font-size:15px;font-weight:800">Ulangi Soal yang Salah ('+wrong.length+')</span><span style="display:block;font-size:13px" class="muted">Soal yang pernah dijawab salah dan belum benar. Benar di sini dapat setengah XP.</span></span><span aria-hidden="true" style="font-size:18px">'+(showWrong?"▾":"▸")+'</span></button>';
+    if(showWrong){
+      out += '<div class="space-y4 mt3">'+wrong.map(function(w){
+        return questionCardHTML(w.chapter.id,w.index,w.question,"wrong:"+questionId(w.chapter.id,w.index),false,atm.get(questionId(w.chapter.id,w.index)),"wrong");}).join("")+'</div>';
+    }
+    out += '</section>';
+  }
+  out += '<section aria-label="Peta bab" class="mt5"><h2>Peta Perjalanan PHP</h2>'
+    +'<p class="small muted" style="margin-top:2px;line-height:1.6">12 bab dari variabel sampai Laravel, '+TOTAL_QUESTIONS+' soal latihan, dan '+CODE_CHALLENGES.length+' latihan menulis kode. '
+    +(isGuest?"Semua bab terbuka untuk tamu — mulai dari mana saja, tapi tidak ada yang disimpan.":"Semua bab terbuka — mulai dari mana saja, progress profilmu tersimpan di database.")+'</p>'
+    +'<ol style="list-style:none;margin:16px 0 0;padding:0" class="space-y">'+CHAPTERS.map(function(c,idx){
+      const st=stats[idx]; const isLast = progress && progress.lastChapter===c.id;
+      return '<li><button type="button" class="card2" style="width:100%;display:flex;gap:12px;align-items:center;text-align:left;'+(st.done?"border-color:var(--green)":(isLast?"border-color:var(--accent)":""))+'" data-action="buka-bab" data-bab="'+c.id+'" aria-label="Buka Bab '+c.id+': '+esc(c.title)+'. '+st.correct+' dari '+c.questions.length+' soal benar.">'
+        +'<span class="avatar" style="'+(st.done?"background:var(--green)":"")+'">'+(st.done?"✓":c.id)+'</span>'
+        +'<span class="grow" style="min-width:0"><span style="display:block;font-size:15px;font-weight:700;line-height:1.3">'+esc(c.title)+'</span>'
+        +'<span style="display:block;font-size:13px" class="muted">'+st.correct+'/'+c.questions.length+' benar'+(isLast&&!st.done?" · terakhir dibuka":"")+(st.done?" · tuntas":"")+'</span></span>'
+        +starsHTML(starsFor(st.correct,c.questions.length))+'</button></li>';
+    }).join("")+'</ol></section>';
+  /* Bab 0 */
+  out += '<section aria-label="Bab 0 menjalankan PHP sungguhan" class="mt6"><button type="button" class="card" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left" data-action="toggle-bab0" aria-expanded="'+showBabNol+'" aria-label="'+(showBabNol?"Tutup Bab 0":"Buka Bab 0: Menjalankan PHP Sungguhan")+'">'
+    +'<span><span style="display:block;font-size:15px;font-weight:800">'+esc(BAB_NOL.title)+'</span><span style="display:block;font-size:13px" class="muted">Laragon/XAMPP, file .php, dan localhost — dari latihan ke komputer sungguhan.</span></span><span aria-hidden="true" style="font-size:18px">'+(showBabNol?"▾":"▸")+'</span></button>';
+  if(showBabNol){
+    out += '<ol style="list-style:none;margin:12px 0 0;padding:0" class="space-y">'+BAB_NOL.steps.map(function(s){
+      return '<li class="card"><p class="small xbold">'+esc(s.title)+'</p><p class="small muted" style="margin-top:4px;line-height:1.6">'+esc(s.detail)+'</p>'+(s.code?'<div class="mt2">'+codeBlockHTML(s.code)+'</div>':"")+'</li>';}).join("")+'</ol>';
+  }
+  out += '</section>';
+  /* Contekan */
+  out += '<section aria-label="Contekan sintaks" class="mt4"><button type="button" class="card" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left" data-action="toggle-contekan" aria-expanded="'+showCheat+'" aria-label="'+(showCheat?"Tutup contekan sintaks":"Buka contekan sintaks")+'">'
+    +'<span><span style="display:block;font-size:15px;font-weight:800">Contekan Sintaks</span><span style="display:block;font-size:13px" class="muted">Boleh dibuka kapan saja — programmer pun lihat contekan.</span></span><span aria-hidden="true" style="font-size:18px">'+(showCheat?"▾":"▸")+'</span></button>';
+  if(showCheat){
+    out += '<div class="space-y mt3">'+CHEAT_SHEET.map(function(e){
+      return '<div class="card"><p class="small xbold">'+esc(e.label)+'</p><div class="mt2">'+codeBlockHTML(e.code)+'</div><p class="small muted" style="margin-top:8px;line-height:1.6">'+esc(e.note)+'</p></div>';}).join("")+'</div>';
+  }
+  out += '</section>';
+  /* Roadmap */
+  out += '<section aria-label="Roadmap proyek mini" class="mt4"><button type="button" class="card" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left" data-action="toggle-roadmap" aria-expanded="'+showRoadmap+'" aria-label="'+(showRoadmap?"Tutup roadmap proyek mini Kas Kelas":"Buka roadmap proyek mini Kas Kelas")+'">'
+    +'<span><span style="display:block;font-size:15px;font-weight:800">Roadmap Proyek Mini: Kas Kelas</span><span style="display:block;font-size:13px" class="muted">Bukti paham: satu aplikasi kecil dari form sampai database, dengan contoh kode tiap langkah.</span></span><span aria-hidden="true" style="font-size:18px">'+(showRoadmap?"▾":"▸")+'</span></button>';
+  if(showRoadmap){
+    out += '<ol style="list-style:none;margin:12px 0 0;padding:0" class="space-y">'+ROADMAP.map(function(s){
+      return '<li class="card"><p class="small xbold">'+esc(s.title)+'</p><p class="small muted" style="margin-top:4px;line-height:1.6">'+esc(s.detail)+'</p>'+(s.code?'<div class="mt2">'+codeBlockHTML(s.code)+'</div>':"")+'</li>';}).join("")+'</ol>';
+  }
+  out += '</section>';
+  /* PIN & recovery */
+  if(session){
+    out += '<section aria-label="PIN dan kode pemulihan" class="mt6"><div class="card2" style="'+(progress&&progress.hasRecoveryCode?"":"border-color:var(--amber)")+'">'
+      +'<p style="font-size:15px;font-weight:800">PIN &amp; Kode Pemulihan</p>'
+      +'<p class="small muted" style="margin-top:4px;line-height:1.6">'+((progress&&progress.hasRecoveryCode)?"Kode pemulihan profil ini sudah aktif. Kalau lupa PIN, pakai kode itu di tombol “Lupa PIN?” untuk mengganti PIN tanpa kehilangan progress.":"Profil ini belum punya kode pemulihan. Buat sekarang selagi kamu masih masuk — kode itu satu-satunya jalan mengganti PIN kalau nanti lupa, tanpa kehilangan XP dan jawaban.")+'</p>';
+    if(securityError) out+='<p class="alert" role="alert" style="margin-top:12px">'+esc(securityError)+'</p>';
+    if(securityMessage) out+='<p class="okmsg" role="status" style="margin-top:12px">'+esc(securityMessage)+'</p>';
+    if(issuedCode){
+      out+='<div class="mt3"><p class="small bold">Catat kode pemulihan barumu — hanya ditampilkan sekali, kode lama tidak berlaku lagi.</p>'
+        +'<p class="font-code" aria-label="Kode pemulihan '+esc(issuedCode)+'" style="margin-top:8px;background:var(--surface-alt);border-radius:8px;padding:12px;text-align:center;font-size:24px;font-weight:800;letter-spacing:.2em">'+esc(issuedCode)+'</p>'
+        +'<div class="row mt3"><button type="button" class="btn" data-action="salin-kode-baru">'+(codeCopied?"Tersalin ✓":"Salin Kode")+'</button>'
+        +'<button type="button" class="btn btn-primary grow" data-action="sudah-catat-baru">Sudah Kucatat</button></div></div>';
+    } else if(confirmReplaceCode){
+      out+='<div class="mt3"><p class="small" style="line-height:1.6">Membuat kode baru akan membatalkan kode pemulihan yang lama. Lanjutkan?</p>'
+        +'<div class="row mt2"><button type="button" class="btn btn-primary grow" data-action="ya-kode-baru">Ya, Buat Kode Baru</button>'
+        +'<button type="button" class="btn grow" data-action="batal-kode-baru">Batal</button></div></div>';
+    } else {
+      out+='<button type="button" class="btn btn-primary btn-block mt3" data-action="buat-kode" aria-label="'+((progress&&progress.hasRecoveryCode)?"Ganti kode pemulihan":"Buat kode pemulihan")+'">'+((progress&&progress.hasRecoveryCode)?"Ganti Kode Pemulihan":"Buat Kode Pemulihan")+'</button>';
+    }
+    if(showChangePin){
+      out+='<form class="space-y mt4" data-form="ganti-pin">'
+        +'<label style="display:block"><span class="small bold">PIN sekarang</span><input class="field pin" style="margin-top:4px" aria-label="PIN sekarang" value="'+esc(changeCurrentPin)+'" data-change-field="current" inputmode="numeric" autocomplete="off" placeholder="••••"></label>'
+        +'<label style="display:block"><span class="small bold">PIN baru 4 angka</span><input class="field pin" style="margin-top:4px" aria-label="PIN baru 4 angka" value="'+esc(changeNewPin)+'" data-change-field="new" inputmode="numeric" autocomplete="off" placeholder="••••"></label>'
+        +'<label style="display:block"><span class="small bold">Ulangi PIN baru</span><input class="field pin" style="margin-top:4px" aria-label="Ulangi PIN baru" value="'+esc(changeConfirmPin)+'" data-change-field="confirm" inputmode="numeric" autocomplete="off" placeholder="••••"></label>'
+        +'<div class="row"><button type="button" class="btn" data-action="batal-ganti-pin" aria-label="Batal mengganti PIN">Batal</button>'
+        +'<button type="submit" class="btn btn-primary grow" aria-label="Simpan PIN baru">Simpan PIN Baru</button></div></form>';
+    } else {
+      out+='<button type="button" class="btn btn-block mt2" data-action="tampil-ganti-pin" aria-label="Ganti PIN profil ini">Ganti PIN</button>';
+    }
+    out+='</div></section>';
+    /* Reset / hapus */
+    out+='<section aria-label="Atur ulang progress profil ini" class="mt6 space-y">';
+    if(confirmReset){
+      out+='<div class="card2" style="border-color:var(--red)"><p class="small bold">Hapus progress profil '+esc(progress?progress.profileName:session.name)+' dan mulai dari awal?</p><p class="small muted" style="margin-top:4px">XP dan jawaban profil ini hilang. Profil pembelajar lain tidak terpengaruh.</p><div class="row mt3"><button type="button" class="btn btn-danger grow" data-action="ya-reset" aria-label="Ya, hapus progress profil ini">Ya, Hapus</button><button type="button" class="btn grow" data-action="batal-reset" aria-label="Batal menghapus progress">Batal</button></div></div>';
+    } else {
+      out+='<button type="button" class="btn btn-block muted" data-action="minta-reset" aria-label="Mulai ulang profil ini dari awal">Mulai Ulang Profil Ini dari Awal</button>';
+    }
+    if(confirmDelete){
+      out+='<div class="card2" style="border-color:var(--red)"><p class="small bold">Hapus profil '+esc(progress?progress.profileName:session.name)+' selamanya?</p><p class="small muted" style="margin-top:4px">Profil dan semua progressnya hilang. Profil lain tetap aman.</p><div class="row mt3"><button type="button" class="btn btn-danger grow" data-action="ya-hapus" aria-label="Ya, hapus profil ini selamanya">Ya, Hapus Profil</button><button type="button" class="btn grow" data-action="batal-hapus" aria-label="Batal menghapus profil">Batal</button></div></div>';
+    } else {
+      out+='<button type="button" class="btn btn-block muted" data-action="minta-hapus" aria-label="Hapus profil ini">Hapus Profil Ini</button>';
+    }
+    out+='</section>';
+  }
+  return out;
+}
+function openChapterById(id){
+  openChapter=id; simStepByChapter[id]=simStepByChapter[id]||0;
+  if(session) setLastChapter(id);
+  render(true);
+  try{window.scrollTo({top:0});}catch(e){}
+}
+function render(scrollTop){
+  const y = scrollTop?0:window.scrollY;
+  const app=document.getElementById("app");
+  let body="";
+  body+=headerHTML();
+  body+=configBannerHTML();
+  const openChapterData = openChapter?CHAPTERS.filter(function(c){return c.id===openChapter;})[0]:null;
+  if(!session && !isGuest){
+    body+='<div style="padding-top:20px">'+gateHTML()+'</div>';
+  } else if(session && progressState==="loading"){
+    body+='<p class="small muted" style="padding:40px 0;text-align:center">Memuat progress tersimpan…</p>';
+  } else if(session && progressState==="error"){
+    body+='<div style="padding:40px 0;text-align:center"><p class="small muted">Progress belum bisa dimuat — PIN mungkin berubah atau profil sudah dihapus.</p><p class="small muted" style="margin-top:4px">'+esc(progressError)+'</p><div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn btn-primary" data-action="muat-progress" aria-label="Coba muat ulang progress">Coba Lagi</button><button type="button" class="btn" data-action="ganti-profil" aria-label="Pilih profil lain">Pilih Profil Lain</button></div></div>';
+  } else if(openChapterData){
+    body+='<div style="padding-top:20px">'+chapterViewHTML(openChapterData)+'</div>';
+  } else {
+    body+=mapHTML();
+  }
+  app.innerHTML=body;
+  bind();
+  if(!scrollTop){ try{window.scrollTo(0,y);}catch(e){} }
+}
+function bind(){
+  const app=document.getElementById("app");
+  app.querySelectorAll("[data-gate-field]").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      const k=inp.getAttribute("data-gate-field");
+      let v=inp.value;
+      if(k==="pin"||k==="newPin"||k==="confirmPin") v=v.replace(/\D/g,"").slice(0,4);
+      if(k==="recovery") v=v.slice(0,9);
+      if(k==="name") gateName=v;
+      if(k==="pin") gatePin=v;
+      if(k==="recovery") gateRecovery=v;
+      if(k==="newPin") gateNewPin=v;
+      if(k==="confirmPin") gateConfirmPin=v;
+      if(inp.value!==v) inp.value=v;
+    });
+  });
+  app.querySelectorAll("[data-change-field]").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      const k=inp.getAttribute("data-change-field");
+      const v=inp.value.replace(/\D/g,"").slice(0,4);
+      if(k==="current") changeCurrentPin=v;
+      if(k==="new") changeNewPin=v;
+      if(k==="confirm") changeConfirmPin=v;
+      if(inp.value!==v) inp.value=v;
+    });
+  });
+  app.querySelectorAll("[data-challenge-editor]").forEach(function(ta){
+    ta.addEventListener("input",function(){ challengeCode[ta.getAttribute("data-challenge-editor")]=ta.value; });
+  });
+  app.querySelectorAll("form[data-gate-form]").forEach(function(f){
+    f.addEventListener("submit",function(ev){
+      ev.preventDefault();
+      const kind=f.getAttribute("data-gate-form");
+      if(kind==="login") doLogin(gateProfile);
+      else if(kind==="forgot") doResetPin(gateProfile);
+      else if(kind==="claim") doClaim(gateProfile);
+      else doCreate();
+    });
+  });
+  const gantiPinForm=app.querySelector('form[data-form="ganti-pin"]');
+  if(gantiPinForm) gantiPinForm.addEventListener("submit",function(ev){ ev.preventDefault(); doChangePin(); });
+  app.querySelectorAll("[data-action]").forEach(function(el){
+    el.addEventListener("click",function(ev){ handleAction(el,ev); });
+  });
+}
+async function doChangePin(){
+  if(changeCurrentPin.length!==4||changeNewPin.length!==4){securityError="PIN harus 4 angka."; render(); return;}
+  if(changeNewPin!==changeConfirmPin){securityError="PIN baru dan ulangannya belum sama."; render(); return;}
+  securityError=""; securityMessage=""; render();
+  try{
+    await rpc("bp_change_pin",{p_profile_id:session.profileId,p_pin:changeCurrentPin,p_new_pin:changeNewPin});
+    if(session){
+      const updated={profileId:session.profileId,pin:changeNewPin,name:session.name};
+      try{localStorage.setItem(SESSION_KEY,JSON.stringify(updated));}catch(e){}
+      session=updated;
+    }
+    changeCurrentPin=""; changeNewPin=""; changeConfirmPin=""; showChangePin=false;
+    securityMessage="PIN berhasil diganti.";
+  }catch(e){ securityError=pesanRpc(e); }
+  render();
+}
+async function doCreateRecoveryCode(){
+  securityError=""; securityMessage=""; render();
+  try{
+    const r=await rpc("bp_create_recovery_code",{p_profile_id:session.profileId,p_pin:session.pin});
+    const a=Array.isArray(r)?r[0]:r;
+    issuedCode=String(a.recoveryCode ?? a.recovery_code ?? "");
+    codeCopied=false; confirmReplaceCode=false;
+    refreshProgress();
+  }catch(e){ securityError=pesanRpc(e); render(); }
+}
+async function handleAction(el,ev){
+  const a=el.getAttribute("data-action");
+  if(a==="ganti-profil"){ switchProfile(); return; }
+  if(a==="muat-profil"){ loadProfiles(); return; }
+  if(a==="muat-progress"){ loadProgress(); return; }
+  if(a==="masuk-tamu"){ enterGuest(); return; }
+  if(a==="profil-baru"){ openGate("create",null); return; }
+  if(a==="kembali-daftar"){ openGate("list",null); return; }
+  if(a==="pilih-profil"){
+    const p=profiles.filter(function(x){return x.id===Number(el.getAttribute("data-id"));})[0];
+    if(p) openGate(p.claimed?"login":"claim",p);
+    return;
+  }
+  if(a==="lupa-pin"){ gateError=""; gateRecovery=""; gateNewPin=""; gateConfirmPin=""; gateMode="forgot"; render(); return; }
+  if(a==="salin-kode"||a==="salin-kode-baru"){
+    const code = a==="salin-kode" ? (pending?pending.code:"") : issuedCode;
+    try{ await navigator.clipboard.writeText(code); if(a==="salin-kode"){pendingCopied=true;} else {codeCopied=true;} }catch(e){}
+    render(); return;
+  }
+  if(a==="sudah-catat"){ if(pending) finishSession(pending.session); return; }
+  if(a==="sudah-catat-baru"){ issuedCode=null; render(); return; }
+  if(a==="peta-bab"){ openChapter=null; render(true); try{window.scrollTo({top:0});}catch(e){} return; }
+  if(a==="buka-bab"){ const id=Number(el.getAttribute("data-bab")); if(id) openChapterById(id); return; }
+  if(a==="sim-mundur"){ const id=Number(el.getAttribute("data-chapter")); simStepByChapter[id]=Math.max(0,(simStepByChapter[id]||0)-1); render(); return; }
+  if(a==="sim-maju"){ const id=Number(el.getAttribute("data-chapter")); const ch=CHAPTERS.filter(function(c){return c.id===id;})[0]; simStepByChapter[id]=Math.min(ch.sim.length-1,(simStepByChapter[id]||0)+1); render(); return; }
+  if(a==="sim-ulangi"){ const id=Number(el.getAttribute("data-chapter")); simStepByChapter[id]=0; render(); return; }
+  if(a==="toggle-salah"){ showWrong=!showWrong; render(); return; }
+  if(a==="toggle-bab0"){ showBabNol=!showBabNol; render(); return; }
+  if(a==="toggle-contekan"){ showCheat=!showCheat; render(); return; }
+  if(a==="toggle-roadmap"){ showRoadmap=!showRoadmap; render(); return; }
+  if(a==="jawab"){
+    const cardKey=el.getAttribute("data-card"), idx=Number(el.getAttribute("data-index")), qid=el.getAttribute("data-qid");
+    if(cardKey in picked) return;
+    picked[cardKey]=idx;
+    render();
+    if(!isGuest && session) submitAnswer(qid,idx);
+    return;
+  }
+  if(a==="coba-lagi"){ const k=el.getAttribute("data-card"); delete picked[k]; render(); return; }
+  if(a==="jalankan"){
+    const id=el.getAttribute("data-challenge");
+    const ch=CODE_CHALLENGES.filter(function(c){return c.id===id;})[0]; if(!ch) return;
+    const code=(id in challengeCode)?challengeCode[id]:ch.starter;
+    let run;
+    try{ run=PHP_RT.runPhp(code); }catch(e){ run={output:"",error:"Kode belum bisa dijalankan."}; }
+    const pass = run.error===null && normalizeOutput(run.output)===normalizeOutput(ch.expected);
+    challengeResult[id]={output:run.output,error:run.error,pass:pass};
+    const wasDone = answersMap().get("kode-"+id)===true;
+    render();
+    if(pass && !wasDone && !isGuest && session) submitChallenge(id,ch.chapter);
+    return;
+  }
+  if(a==="petunjuk"){ const id=el.getAttribute("data-challenge"); challengeHint[id]=!challengeHint[id]; render(); return; }
+  if(a==="editor-ulangi"){
+    const id=el.getAttribute("data-challenge");
+    const ch=CODE_CHALLENGES.filter(function(c){return c.id===id;})[0];
+    challengeCode[id]=ch.starter; delete challengeResult[id]; render(); return;
+  }
+  if(a==="buat-kode"){
+    securityMessage="";
+    if(progress && progress.hasRecoveryCode){ confirmReplaceCode=true; render(); }
+    else doCreateRecoveryCode();
+    return;
+  }
+  if(a==="ya-kode-baru"){ doCreateRecoveryCode(); return; }
+  if(a==="batal-kode-baru"){ confirmReplaceCode=false; render(); return; }
+  if(a==="tampil-ganti-pin"){ securityError=""; securityMessage=""; showChangePin=true; render(); return; }
+  if(a==="batal-ganti-pin"){ showChangePin=false; render(); return; }
+  if(a==="minta-reset"){ confirmReset=true; render(); return; }
+  if(a==="batal-reset"){ confirmReset=false; render(); return; }
+  if(a==="ya-reset"){
+    try{ await rpc("bp_reset_progress",{p_profile_id:session.profileId,p_pin:session.pin}); }catch(e){}
+    confirmReset=false; openChapter=null; refreshProgress(); render(); return;
+  }
+  if(a==="minta-hapus"){ confirmDelete=true; render(); return; }
+  if(a==="batal-hapus"){ confirmDelete=false; render(); return; }
+  if(a==="ya-hapus"){
+    try{ await rpc("bp_delete_profile",{p_profile_id:session.profileId,p_pin:session.pin}); }catch(e){}
+    try{localStorage.removeItem(SESSION_KEY);}catch(e){}
+    confirmDelete=false; openChapter=null; session=null; progress=null; progressState="idle"; guest=false; isGuest=false;
+    loadProfiles(); render(); return;
+  }
+}
+
+/* Boot: tidak ada lompatan otomatis ke bab mana pun. */
+if(session){ loadProgress(); }
+else if(!isGuest){ loadProfiles(); }
+render();
+</script>
+</body>
+</html>
