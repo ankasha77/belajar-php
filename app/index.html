@@ -890,7 +890,7 @@ function pesanRpc(e){
 function normProfile(p){
   return {id:Number(p.id ?? p.profile_id), name:String(p.name ?? ""),
     claimed: p.claimed !== undefined ? !!p.claimed : (p.pin_hash !== null && p.pin_hash !== undefined),
-    hasRecoveryCode: p.hasRecoveryCode !== undefined ? !!p.hasRecoveryCode : (p.recovery_hash !== null && p.recovery_hash !== undefined),
+    hasRecoveryCode: p.hasRecoveryCode !== undefined ? !!p.hasRecoveryCode : (p.has_recovery_code !== undefined ? !!p.has_recovery_code : (p.recovery_hash !== null && p.recovery_hash !== undefined)),
     xp:Number(p.xp || 0)};
 }
 function normProgress(r){
